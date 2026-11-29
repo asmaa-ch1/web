@@ -861,6 +861,263 @@ footer {
 ---------------------------------------------------- */
 </pre></div>
 </section>
+<section id="day5-profile-card"><div class="tag">Session 5</div><h2>Task: profile card</h2><p>Build the card with padding, border, and margin, and center it. Keep the three files in the same folder. Look at style-solution.css only after you tried!</p>
+<div class="file"><div class="fh"><b>index.html</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="index.html">Download</button></span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;!-- DAY 5 TASK: Build your profile card
+     1. Replace every CHANGE ME with your own words.
+     2. Open style.css and follow STEP 1 to STEP 4 (one at a time). Save after each step! --&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;My Profile Card&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;!-- div = a generic box. class=&quot;card&quot; matches .card in style.css --&gt;
+    &lt;h2&gt;CHANGE ME: Your Name&lt;/h2&gt;
+    &lt;img src=&quot;photo.jpg&quot; alt=&quot;CHANGE ME: describe your photo&quot;&gt;
+    &lt;!-- No photo yet? The alt text shows instead. Put photo.jpg in this folder to see it. --&gt;
+    &lt;p&gt;CHANGE ME: write a short introduction about yourself.&lt;/p&gt;
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="file"><div class="fh"><b>style.css</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="style.css">Download</button></span></div><pre>/* DAY 5 TASK: profile card
+   Remove the comment marks around each line as you do each step, save, and look. */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6ff;
+}
+
+.card {
+  width: 300px;                 /* the card is 300px wide (needed for centering) */
+
+  /* STEP 1: add padding (space INSIDE the card). Try:  padding: 20px; */
+
+  /* STEP 2: add a border (a visible edge). Try:        border: 2px solid #3556c9; */
+
+  /* STEP 3: add margin (space OUTSIDE the card). Try:  margin: 40px; */
+
+  /* STEP 4: center the card horizontally. Replace the margin with:  margin: 40px auto; */
+
+  /* BONUS: add a background color. Try:  background-color: white;
+     Make sure the text stays easy to read! */
+}
+
+img {
+  width: 100%;                  /* the picture fits the width of the card */
+}
+</pre></div>
+<div class="file"><div class="fh"><b>style-solution.css</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="style-solution.css">Download</button></span></div><pre>/* SOLUTION: look at this only after you tried! */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6ff;
+}
+
+.card {
+  width: 300px;
+  padding: 20px;                /* STEP 1: space inside */
+  border: 2px solid #3556c9;    /* STEP 2: visible edge */
+  margin: 40px auto;            /* STEP 3 + 4: space outside, and auto centers the card */
+  background-color: white;      /* BONUS */
+  border-radius: 12px;          /* extra: rounded corners */
+}
+
+img {
+  width: 100%;
+  border-radius: 8px;
+}
+</pre></div>
+</section>
+<section id="day5-messy-card"><div class="tag">Session 5</div><h2>Task: fix the messy card</h2><p>This card is hard to read on purpose. Fix it in style.css, following the steps in the comments.</p>
+<div class="file"><div class="fh"><b>index.html</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="index.html">Download</button></span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;!-- DAY 5 TASK: fix the messy card
+     This card is hard to read on purpose. Do NOT change this HTML much.
+     Open style.css and fix the problems in 3 steps (see the comments there). --&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Messy Card&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h2&gt;Your Name&lt;/h2&gt;
+    &lt;p class=&quot;role&quot;&gt;Student, Sidon&lt;/p&gt;
+    &lt;p&gt;I like building websites and playing football.&lt;/p&gt;
+    &lt;span class=&quot;tag&quot;&gt;HTML&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;CSS&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;Design&lt;/span&gt;
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="file"><div class="fh"><b>style.css</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="style.css">Download</button></span></div><pre>/* THE MESSY CARD: can you make it clean and easy to read?
+   Problems to fix, one step at a time (save and look after each step):
+
+   STEP 1 TYPOGRAPHY: the text is tiny and the lines are squeezed.
+          Choose a clean font (Arial, Verdana...), bigger font-size, and line-height: 1.5.
+   STEP 2 BOX MODEL:  nothing has room. Add padding inside the card, a border,
+          and margin around it. Give the tags some padding and margin too.
+   STEP 3 LAYOUT &amp; CONTRAST: the text color is almost the same as the background.
+          Use dark text on a light background. Make the tags display: inline-block.
+   BONUS: add a hover effect:  .card:hover { background-color: #eef2ff; }
+*/
+
+.card {
+  background-color: #dddddd;
+  color: #aaaaaa;
+  font-family: &quot;Times New Roman&quot;, serif;
+  width: 300px;
+}
+
+h2 {
+  font-size: 12px;
+}
+
+p {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.tag {
+  background-color: #bbbbbb;
+  color: #aaaaaa;
+}
+</pre></div>
+<div class="file"><div class="fh"><b>style-solution.css</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="style-solution.css">Download</button></span></div><pre>/* SOLUTION: look at this only after you tried! */
+
+.card {
+  background-color: #ffffff;        /* STEP 3: light background */
+  color: #1c2230;                   /* STEP 3: dark text = strong contrast */
+  font-family: Arial, sans-serif;   /* STEP 1: clean font */
+  width: 300px;
+  padding: 20px;                    /* STEP 2: space inside */
+  border: 2px solid #3556c9;        /* STEP 2: visible edge */
+  margin: 20px auto;                /* STEP 2 + 3: space outside, centered */
+}
+
+h2 {
+  font-size: 24px;                  /* STEP 1 */
+  margin-top: 0;
+}
+
+p {
+  font-size: 16px;                  /* STEP 1 */
+  line-height: 1.5;                 /* STEP 1 */
+}
+
+.tag {
+  display: inline-block;            /* STEP 3: so padding and margin work fully */
+  background-color: #3556c9;
+  color: #ffffff;
+  padding: 4px 12px;                /* STEP 2 */
+  margin-right: 6px;                /* STEP 2 */
+  border-radius: 12px;
+}
+
+.card:hover {                       /* BONUS */
+  background-color: #eef2ff;
+}
+</pre></div>
+</section>
+<section id="day5-blog-card"><div class="tag">Session 5</div><h2>Task: blog post preview card</h2><p>Structure, a Read More link, and polish. Follow the steps in style.css.</p>
+<div class="file"><div class="fh"><b>index.html</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="index.html">Download</button></span></div><pre>&lt;!DOCTYPE html&gt;
+&lt;!-- DAY 5 TASK: blog post preview card
+     1. Replace every CHANGE ME with your own words.
+     2. Open style.css and follow the steps. --&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Blog Card&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class=&quot;blog-card&quot;&gt;
+    &lt;h4&gt;CHANGE ME: Your blog post title&lt;/h4&gt;
+    &lt;img src=&quot;featured.jpg&quot; alt=&quot;CHANGE ME: describe the picture&quot;&gt;
+    &lt;p&gt;CHANGE ME: write a short summary of the post in 2 sentences.&lt;/p&gt;
+    &lt;a href=&quot;#&quot;&gt;Read More&lt;/a&gt;
+    &lt;!-- href=&quot;#&quot; is a placeholder link: it goes nowhere for now. --&gt;
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<div class="file"><div class="fh"><b>style.css</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="style.css">Download</button></span></div><pre>/* DAY 5 TASK: blog post preview card
+   Remove the comment marks around each line as you do each step, save, and look. */
+
+body {
+  font-family: Arial, sans-serif;     /* STEP 2: try a Google Font here later */
+  background-color: #f4f6ff;
+}
+
+.blog-card {
+  width: 320px;
+  background-color: white;
+  /* STEP 1: generous padding inside the card.  padding: 20px; */
+  /* STEP 1: margin around the card.            margin: 40px auto; */
+  /* STEP 3: extra polish.                      border-radius: 12px; */
+}
+
+.blog-card img {
+  width: 100%;
+}
+
+/* STEP 4: make &quot;Read More&quot; look like a button.
+.blog-card a {
+  display: inline-block;
+  background-color: #3556c9;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+*/
+</pre></div>
+<div class="file"><div class="fh"><b>style-solution.css</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="style-solution.css">Download</button></span></div><pre>/* SOLUTION: look at this only after you tried! */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6ff;
+}
+
+.blog-card {
+  width: 320px;
+  background-color: white;
+  padding: 20px;
+  margin: 40px auto;
+  border-radius: 12px;
+}
+
+.blog-card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.blog-card a {
+  display: inline-block;            /* so padding works like a button */
+  background-color: #3556c9;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;            /* removes the underline */
+}
+
+.blog-card a:hover {
+  background-color: #1d3a9e;
+}
+</pre></div>
+</section>
 <script>
 document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){
  var pre=b.closest('.file').querySelector('pre'),t=pre.textContent;
