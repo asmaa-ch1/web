@@ -1,0 +1,20 @@
+/* SOLUTION: look at this only after you tried! */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6ff;
+}
+
+.card {
+  width: 300px;
+  padding: 20px;                /* STEP 1: space inside */
+  border: 2px solid #3556c9;    /* STEP 2: visible edge */
+  margin: 40px auto;            /* STEP 3 + 4: space outside, and auto centers the card */
+  background-color: white;      /* BONUS */
+  border-radius: 12px;          /* extra: rounded corners */
+}
+
+img {
+  width: 100%;
+  border-radius: 8px;
+}

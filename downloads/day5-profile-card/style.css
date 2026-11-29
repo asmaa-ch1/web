@@ -1,0 +1,26 @@
+/* DAY 5 TASK: profile card
+   Remove the comment marks around each line as you do each step, save, and look. */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6ff;
+}
+
+.card {
+  width: 300px;                 /* the card is 300px wide (needed for centering) */
+
+  /* STEP 1: add padding (space INSIDE the card). Try:  padding: 20px; */
+
+  /* STEP 2: add a border (a visible edge). Try:        border: 2px solid #3556c9; */
+
+  /* STEP 3: add margin (space OUTSIDE the card). Try:  margin: 40px; */
+
+  /* STEP 4: center the card horizontally. Replace the margin with:  margin: 40px auto; */
+
+  /* BONUS: add a background color. Try:  background-color: white;
+     Make sure the text stays easy to read! */
+}
+
+img {
+  width: 100%;                  /* the picture fits the width of the card */
+}
