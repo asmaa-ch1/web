@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Development Workshop – Day 5: Structure &amp; Style</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1c2230;--mu:#5b6475;--ac:#3556c9;--soft:#e8edfb;--bd:#d9dde5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1d212c;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#7b97f0;--soft:#232a40;--bd:#2e3442}}
+:root[data-theme="dark"]{--bg:#14171f;--card:#1d212c;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#7b97f0;--soft:#232a40;--bd:#2e3442}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.sl{position:absolute;inset:0 0 44px;padding:4vh 6vw;display:none;flex-direction:column;justify-content:center;gap:2vh;overflow-y:auto}
+.sl.on{display:flex}
+h1{font-size:clamp(34px,6vw,72px);line-height:1.08;color:var(--tx)}
+h2{font-size:clamp(24px,3.6vw,44px);line-height:1.12;padding-bottom:1.2vh;border-bottom:2px solid var(--bd)}
+h3{font-size:clamp(15px,1.8vw,22px);margin:.2em 0}
+p,li{font-size:clamp(13px,1.55vw,20px);line-height:1.45;color:var(--mu)}
+.tag{font-size:clamp(11px,1.2vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4vw}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+@media (max-width:800px){.row{grid-template-columns:1fr}}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.3vw}
+.c.cur{border:2px solid var(--ac)}
+.ib{width:clamp(34px,3.6vw,48px);height:clamp(34px,3.6vw,48px);border-radius:10px;background:var(--soft);color:var(--ac);display:flex;align-items:center;justify-content:center;margin-bottom:.6vh}
+.ic{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib .ic{width:58%;height:58%}
+.n{font-size:clamp(20px,2.6vw,34px);font-weight:700;color:var(--ac)}
+ul{padding-left:1.2em;display:grid;gap:.5vh}
+.lv{font-size:clamp(12px,1.3vw,17px);color:var(--mu);border-left:3px solid var(--ac);padding-left:1vw}.lv b{color:var(--tx)}
+.fl{display:flex;align-items:stretch;gap:.8vw}.fl>.c{flex:1}.fl>.ic{width:2.4vw;min-width:22px;align-self:center;color:var(--ac)}
+.q{cursor:pointer}.q .a{display:none;color:var(--ac);font-weight:600;margin-top:.6em;font-size:clamp(13px,1.5vw,19px)}.q.open .a{display:block}.q .h{font-size:12px;color:var(--mu)}
+.ctr{text-align:center}.ctr .n{display:block;font-size:clamp(28px,3.6vw,46px);margin-bottom:.3vh}
+.flip{perspective:1000px;height:clamp(170px,26vh,230px)}.fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.flip.open .fi{transform:rotateY(180deg)}.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center}.fb{transform:rotateY(180deg);background:var(--ac);border-color:var(--ac)}.fb h3,.fb p{color:#fff}
+.fn{font-size:clamp(11px,1.15vw,14px)}
+svg.fig{width:100%;height:auto;max-height:46vh;display:block}
+.fig text{font-family:inherit;fill:var(--tx);font-size:13px}.fig .m{fill:var(--mu);font-size:11px}
+.fig .b{fill:var(--card);stroke:var(--bd);stroke-width:1.5}.fig .s{fill:var(--soft);stroke:var(--ac);stroke-width:1.3}.fig .a{fill:var(--ac)}.fig .l{stroke:var(--ac);stroke-width:2;fill:none}.fig .g1{fill:var(--bd)}
+.fig .mt{fill:#fff;font-size:11px;font-weight:700}
+.tb{display:flex;gap:8px;flex-wrap:wrap}.tb button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:clamp(12px,1.4vw,18px)}.tb button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1.2vw;font-size:clamp(10px,1.2vw,15px);color:var(--tx);overflow:auto;max-height:46vh;line-height:1.4}iframe{width:100%;height:42vh;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.st{padding-left:1.2em;display:grid;gap:.5vh}.st li{font-size:clamp(12px,1.3vw,17px)}
+.tbb{border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:clamp(12px,1.4vw,18px);align-self:flex-start}
+.ans{color:var(--ac);font-weight:600}.cmp pre{min-height:17vh;max-height:17vh;font-size:clamp(9px,1.05vw,13px);margin-bottom:1vh}.cmp iframe{height:19vh}.vw{display:flex;flex-direction:column;gap:1.2vh}
+.vt{display:flex;flex-direction:column;gap:1.2vh}.vt iframe{height:46vh}.ib{flex-shrink:0}.k1{color:var(--ac);font-weight:700}.k2{color:#0f766e}.k3{color:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k2{color:#5eead4}:root:not([data-theme="light"]) .k3{color:#fbbf24}}
+:root[data-theme="dark"] .k2{color:#5eead4}:root[data-theme="dark"] .k3{color:#fbbf24}
+.row>*{min-width:0}.cmp pre{min-height:8vh;max-height:8vh}.cmp iframe{height:38vh}.sl{justify-content:flex-start}.sl>:first-child{margin-top:auto}.sl>:last-child{margin-bottom:auto}
+#bar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--card);border-top:1px solid var(--bd);z-index:5}
+#bar button{border:0;background:var(--ac);color:#fff;width:34px;height:30px;border-radius:8px;font-size:18px;cursor:pointer}
+#bar button.s{background:transparent;color:var(--mu);width:auto;font-size:13px;padding:0 6px}
+#pr{flex:1;height:5px;background:var(--bd);border-radius:3px;overflow:hidden}#pf{height:100%;width:0;background:var(--ac)}
+#ct{font-size:13px;color:var(--mu);min-width:52px;text-align:center}
+#nt{position:fixed;left:2vw;right:2vw;bottom:54px;background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:12px 16px;display:none;z-index:6;max-height:28vh;overflow:auto}
+#nt.on{display:block}#nt p{font-size:15px;color:var(--tx)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3556c9"/></marker>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2 0 0 0-2.5-1.5c-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2A2.5 2 0 0 1 9.5 15M12 6v2M12 16v2"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 20h20"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3 9 9 0 0 0-8-11z"/><path d="M8 11h.01M12 7.5h.01M16 11h.01"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5L13.5 13.5 8.5 15.5 10.5 10.5z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14 4c4 0 6 2 6 6-2 4-5 7-8 8l-4-4c1-3 4-8 6-10zM9 14l-4 4M8 19l-3 0M5 16l0 3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8M6 7h4M17 3c-2 2-3 5-3 8h3v10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+</defs></svg>
+<div id="deck"></div>
+<div id="nt"><p id="ntx"></p></div>
+<div id="bar"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button><div id="pr"><div id="pf"></div></div><span id="ct"></span><button class="s" id="nb">Notes (N)</button><button class="s" id="fs">Fullscreen (F)</button></div>
+<script>
+const S=[];const s=(b,n)=>S.push({b,n:n||''});
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const ib=n=>`<div class="ib">${ic(n)}</div>`;
+const cards=a=>`<div class="g">${a.map(([h,p,i])=>`<div class="c">${ib(i)}<h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
+const lv=(b,a)=>`<div class="lv"><b>Beginner:</b> ${b} &nbsp; <b>Going further:</b> ${a}</div>`;
+const T=(t,x)=>`<div class="tag">${t}</div><h2>${x}</h2>`;
+const row=(l,r)=>`<div class="row"><div>${l}</div><div>${r}</div></div>`;
+const fig=(v,b)=>`<svg class="fig" viewBox="${v}">${b}</svg>`;
+const ico=(n,x,y,w)=>`<use href="#i-${n}" x="${x}" y="${y}" width="${w}" height="${w}" class="ic" style="fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>`;
+const mk=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="9" class="a"/><text x="${x}" y="${y+4}" text-anchor="middle" class="mt">${n}</text>`;
+
+/* reusable figures */
+const anat=fig('0 0 320 230',`<rect class="b" x="2" y="2" width="316" height="226" rx="8"/><rect class="s" x="12" y="12" width="296" height="32" rx="4"/><text x="24" y="33">Header</text><text class="m" x="250" y="33">logo · title</text><rect class="s" x="12" y="50" width="296" height="22" rx="4"/><text x="24" y="66">Navigation (nav)</text><rect class="s" x="12" y="78" width="296" height="104" rx="4"/><text x="24" y="98">Main content</text><rect class="g1" x="24" y="108" width="170" height="8" rx="3"/><rect class="g1" x="24" y="124" width="140" height="8" rx="3"/><rect class="g1" x="24" y="140" width="160" height="8" rx="3"/><rect class="b" x="212" y="104" width="86" height="64" rx="4"/><rect class="s" x="12" y="188" width="296" height="30" rx="4"/><text x="24" y="208">Footer</text><text class="m" x="212" y="208">© · contact · links</text>`);
+const shop=fig('0 0 360 250',`<rect class="b" x="2" y="2" width="356" height="246" rx="8"/><rect class="g1" x="12" y="12" width="50" height="24" rx="4"/><rect class="b" x="74" y="12" width="150" height="24" rx="12"/>${ico('search',200,16,16)}<rect class="b" x="234" y="12" width="52" height="24" rx="4"/><text x="244" y="29" class="m">Login</text><rect class="b" x="294" y="12" width="52" height="24" rx="4"/>${ico('cart',308,15,18)}<rect class="s" x="12" y="44" width="334" height="20" rx="4"/><text x="22" y="58" class="m">Menu · Categories · Deals</text><rect class="b" x="12" y="72" width="334" height="62" rx="4"/>${ico('image',166,84,36)}${[0,1,2].map(i=>`<rect class="b" x="${12+i*113}" y="142" width="108" height="96" rx="4"/><rect class="g1" x="${20+i*113}" y="150" width="92" height="44" rx="3"/><rect class="g1" x="${20+i*113}" y="202" width="60" height="7" rx="3"/><rect class="s" x="${20+i*113}" y="216" width="40" height="14" rx="3"/>`).join('')}${mk(20,58,1)}${mk(190,40,2)}${mk(30,126,3)}${mk(330,200,4)}${mk(256,8,5)}${mk(338,8,6)}`);
+const tri=fig('0 0 450 150',[['HTML','structure',0,0],['+ CSS','style',1,1],['+ JavaScript','behavior',2,2]].map(([a,b,k,l])=>{const x=k*150+5;return `<rect class="b" x="${x}" y="4" width="130" height="100" rx="6"/>`+(l?`<rect class="a" x="${x+8}" y="12" width="114" height="16" rx="3"/><rect class="s" x="${x+8}" y="34" width="50" height="40" rx="3"/>`:`<rect x="${x+8}" y="12" width="114" height="16" rx="3" fill="none" stroke="var(--mu)" stroke-dasharray="3 2"/><rect x="${x+8}" y="34" width="50" height="40" rx="3" fill="none" stroke="var(--mu)" stroke-dasharray="3 2"/>`)+`<rect class="g1" x="${x+66}" y="38" width="54" height="6" rx="3"/><rect class="g1" x="${x+66}" y="50" width="44" height="6" rx="3"/>`+(l==2?`<rect class="a" x="${x+66}" y="64" width="46" height="16" rx="8"/>${ico('cursor',x+100,70,18)}`:'')+`<text x="${x+65}" y="126" text-anchor="middle" style="font-weight:700">${a}</text><text class="m" x="${x+65}" y="142" text-anchor="middle">${b}</text>`}).join(''));
+const jour=fig('0 0 560 190',`<rect class="s" x="10" y="30" width="140" height="100" rx="10"/>${ico('monitor',60,44,40)}<text x="80" y="112" text-anchor="middle" style="font-weight:700">Browser</text><rect class="s" x="410" y="30" width="140" height="100" rx="10"/>${ico('server',460,44,40)}<text x="480" y="112" text-anchor="middle" style="font-weight:700">Server</text><path class="l" d="M155 64H402" marker-end="url(#ah)"/><text x="278" y="55" text-anchor="middle">① Request: the URL</text><path class="l" d="M405 100H158" marker-end="url(#ah)"/><text x="278" y="124" text-anchor="middle">② Response: HTML, CSS, JS</text><text class="m" x="80" y="156" text-anchor="middle">③ Renders the page</text><text class="m" x="480" y="156" text-anchor="middle">Stores the files</text>`);
+const range=fig('0 0 560 150',`<line x1="30" y1="70" x2="530" y2="70" stroke="var(--bd)" stroke-width="8" stroke-linecap="round"/><line x1="64" y1="70" x2="500" y2="70" stroke="var(--ac)" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/><circle cx="64" cy="70" r="7" class="a"/><circle cx="223" cy="70" r="11" class="a"/><circle cx="500" cy="70" r="7" class="a"/><text x="64" y="104" text-anchor="middle" style="font-weight:700">&lt; $49K</text><text class="m" x="64" y="120" text-anchor="middle">lowest 10%</text><text x="223" y="40" text-anchor="middle" style="font-weight:700">~$91K</text><text class="m" x="223" y="104" text-anchor="middle">median</text><text x="500" y="104" text-anchor="middle" style="font-weight:700">&gt; $163K</text><text class="m" x="500" y="120" text-anchor="middle">top 10%</text>`);
+const insp=fig('0 0 380 230',`<rect class="b" x="2" y="2" width="376" height="226" rx="8"/><path d="M2 30h376" stroke="var(--bd)"/><circle cx="16" cy="16" r="4" class="g1"/><circle cx="30" cy="16" r="4" class="g1"/><circle cx="44" cy="16" r="4" class="g1"/><rect class="g1" x="64" y="9" width="180" height="14" rx="7"/><rect class="s" x="12" y="40" width="170" height="26" rx="3"/><rect class="g1" x="12" y="72" width="170" height="14" rx="3"/><rect class="b" x="12" y="92" width="170" height="90" rx="3"/><rect class="s" x="12" y="188" width="170" height="30" rx="3"/><path d="M192 30v198" stroke="var(--bd)"/><text class="m" x="202" y="50">Elements · Styles</text><text x="202" y="76" style="font-family:monospace;font-size:12px">&lt;body&gt;</text><text x="212" y="96" style="font-family:monospace;font-size:12px;font-weight:700">&lt;header&gt;</text><rect x="206" y="82" width="104" height="18" rx="3" fill="var(--ac)" fill-opacity=".18"/><text x="212" y="116" style="font-family:monospace;font-size:12px">&lt;nav&gt;</text><text x="212" y="136" style="font-family:monospace;font-size:12px">&lt;main&gt;</text><text x="212" y="156" style="font-family:monospace;font-size:12px">&lt;footer&gt;</text><text class="m" x="202" y="186" style="font-family:monospace">header { color: …; }</text>`);
+const venn=fig('0 0 320 240',`<circle cx="120" cy="90" r="66" class="s" fill-opacity=".5"/><circle cx="200" cy="90" r="66" class="s" fill-opacity=".5"/><circle cx="160" cy="154" r="66" class="s" fill-opacity=".5"/><text x="92" y="82" text-anchor="middle" style="font-weight:700">Content</text><text x="228" y="82" text-anchor="middle" style="font-weight:700">Design</text><text x="160" y="190" text-anchor="middle" style="font-weight:700">Technology</text><text x="160" y="122" text-anchor="middle" class="m">Website</text>`);
+const fb=fig('0 0 420 170',`<rect class="s" x="10" y="20" width="140" height="100" rx="10"/>${ico('monitor',60,34,40)}<text x="80" y="100" text-anchor="middle" style="font-weight:700">Front-end</text><text class="m" x="80" y="114" text-anchor="middle">in the browser</text><rect class="s" x="270" y="20" width="140" height="100" rx="10"/>${ico('server',320,34,40)}<text x="340" y="100" text-anchor="middle" style="font-weight:700">Back-end</text><text class="m" x="340" y="114" text-anchor="middle">on the server</text><path class="l" d="M155 55H262" marker-end="url(#ah)"/><path class="l" d="M265 85H158" marker-end="url(#ah)"/><text class="m" x="210" y="146" text-anchor="middle">requests and data</text>`);
+
+const hero=fig('0 0 360 270',`<rect class="b" x="20" y="8" width="320" height="156" rx="10"/><path d="M20 36h320" stroke="var(--bd)"/><circle cx="38" cy="22" r="4" class="g1"/><circle cx="52" cy="22" r="4" class="g1"/><circle cx="66" cy="22" r="4" class="g1"/>${ico('code',140,52,80)}${[['HTML','structure'],['CSS','style'],['JS','behavior']].map(([a,b],k)=>`<rect class="s" x="${20+k*112}" y="184" width="96" height="70" rx="12"/><text x="${68+k*112}" y="216" text-anchor="middle" style="font-weight:800;font-size:22px">${a}</text><text class="m" x="${68+k*112}" y="238" text-anchor="middle">${b}</text>`).join('')}`);
+const range2=fig('0 0 560 170',`<line x1="30" y1="80" x2="530" y2="80" stroke="var(--bd)" stroke-width="8" stroke-linecap="round"/><line x1="74" y1="80" x2="107" y2="80" stroke="var(--ac)" stroke-width="8" stroke-linecap="round"/><line x1="120" y1="80" x2="488" y2="80" stroke="var(--ac)" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ah)"/><circle cx="74" cy="80" r="7" class="a"/><circle cx="89" cy="80" r="10" class="a"/><circle cx="107" cy="80" r="7" class="a"/><circle cx="504" cy="80" r="7" class="a"/><text x="89" y="52" text-anchor="middle" style="font-weight:700">~$940</text><text x="60" y="114" style="font-weight:700">Lebanon today</text><text class="m" x="60" y="130">~$700–$1,200 / month</text><text class="m" x="300" y="68" text-anchor="middle">Remote work for clients abroad can reach much higher</text><text x="530" y="114" text-anchor="end" style="font-weight:700">US median</text><text class="m" x="530" y="130" text-anchor="end">~$7.6K / month</text>`);
+/* slides */
+const E=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pre=t=>`<pre style="max-height:none">${E(t)}</pre>`;
+const act=(t,x)=>`<div class="lv"><b>${t}</b> ${x}</div>`;
+const stack=a=>`<div class="g" style="grid-template-columns:1fr">${a.map(([i,h,p])=>`<div class="c" style="display:flex;gap:1vw;align-items:center">${ib(i)}<div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>`;
+const vwS=(id,l)=>`<div class="vw" data-id="${id}"><div class="tb">${l.map(x=>`<button>${x}</button>`).join('')}</div><div class="row"><div><div class="tag">Code</div><pre style="max-height:40vh"></pre></div><div><div class="tag">Output</div><iframe sandbox="allow-scripts" title="Output"></iframe></div></div><p class="why"></p></div>`;
+const vwC=(id,l,a,b)=>`<div class="vw cmp" data-id="${id}"><div class="tb">${l.map(x=>`<button>${x}</button>`).join('')}</div><div class="row"><div><div class="tag">${a||'Without'}</div><pre></pre><iframe sandbox="allow-scripts" title="${a||'Without'}"></iframe></div><div><div class="tag">${b||'With'}</div><pre></pre><iframe sandbox="allow-scripts" title="${b||'With'}"></iframe></div></div><p class="why" style="color:var(--tx);font-weight:600"></p><button class="tbb rev">Show answer</button><p class="ans"></p></div>`;
+const bmG=v=>`<rect x="10" y="10" width="340" height="190" rx="6" fill="none" stroke="var(--mu)" stroke-dasharray="6 4"/><text class="m" x="20" y="30">margin</text>${v?`<text x="180" y="30" text-anchor="middle" style="font-weight:700">20</text>`:''}<rect x="50" y="45" width="260" height="130" rx="2" class="b" style="stroke:var(--tx);stroke-width:3"/><text class="m" x="58" y="66">border</text>${v?`<text x="180" y="66" text-anchor="middle" style="font-weight:700">1</text>`:''}<rect x="75" y="80" width="210" height="70" class="s"/><text class="m" x="83" y="98">padding</text>${v?`<text x="180" y="98" text-anchor="middle" style="font-weight:700">10</text>`:''}<rect x="115" y="104" width="130" height="30" class="a"/><text x="180" y="124" text-anchor="middle" class="mt" style="font-size:13px">${v?'200 × 24':'content'}</text>`;
+const bm=fig('0 0 360 210',bmG(false));
+const dev=fig('0 0 380 270',`<rect class="b" x="2" y="2" width="376" height="266" rx="8"/><path d="M2 30h376" stroke="var(--bd)"/><text x="14" y="21" style="font-weight:700;font-size:12px">Elements</text><text class="m" x="90" y="21">Styles</text><text x="150" y="21" style="font-size:12px;fill:var(--ac);font-weight:700">Computed</text><path d="M148 27h58" stroke="var(--ac)" stroke-width="2"/><g transform="translate(10,50)">${bmG(true)}</g>`);
+const sh=fig('0 0 320 230',`<rect class="s" x="80" y="55" width="160" height="120" rx="6"/><text x="160" y="120" text-anchor="middle" style="font-weight:700">element</text>${mk(160,28,1)}<text class="m" x="182" y="32">top</text>${mk(285,115,2)}<text class="m" x="256" y="140">right</text>${mk(160,206,3)}<text class="m" x="182" y="210">bottom</text>${mk(35,115,4)}<text class="m" x="14" y="140">left</text><text class="m" x="160" y="226" text-anchor="middle">clockwise: 1 → 2 → 3 → 4</text>`);
+const bif=fig('0 0 540 200',`<text x="80" y="20" text-anchor="middle" style="font-weight:700">block</text>`+[0,1,2].map(i=>`<rect class="s" x="10" y="${34+i*40}" width="140" height="30" rx="4"/>`).join('')+`<text class="m" x="80" y="172" text-anchor="middle">full width, new line</text><text x="270" y="20" text-anchor="middle" style="font-weight:700">inline</text><rect class="s" x="190" y="34" width="46" height="22" rx="4"/><rect class="s" x="244" y="34" width="56" height="22" rx="4"/><rect class="s" x="308" y="34" width="40" height="22" rx="4"/><rect class="s" x="190" y="64" width="60" height="22" rx="4"/><text class="m" x="270" y="172" text-anchor="middle">only as wide as content, same line</text><text x="460" y="20" text-anchor="middle" style="font-weight:700">inline-block</text><rect class="s" x="390" y="34" width="44" height="60" rx="4"/><rect class="s" x="442" y="34" width="64" height="40" rx="4"/><text class="m" x="460" y="172" text-anchor="middle">same line, but has width and height</text>`);
+const mess=fig('0 0 300 210',`<rect class="b" x="2" y="2" width="296" height="206" rx="8"/><rect class="g1" x="14" y="12" width="190" height="10" rx="3"/><rect class="a" x="170" y="30" width="110" height="50" rx="3" opacity=".7"/><rect class="g1" x="22" y="44" width="150" height="6" rx="3"/><rect class="g1" x="40" y="54" width="90" height="6" rx="3"/><rect class="s" x="60" y="86" width="130" height="40" rx="3"/><rect class="g1" x="14" y="134" width="70" height="6" rx="3"/><rect class="g1" x="92" y="142" width="160" height="6" rx="3"/><rect class="a" x="200" y="160" width="60" height="16" rx="3" opacity=".6"/><rect class="g1" x="30" y="170" width="120" height="6" rx="3"/><rect class="g1" x="16" y="184" width="200" height="6" rx="3"/><text class="m" x="150" y="206" text-anchor="middle">Messy</text>`);
+const clean=fig('0 0 300 210',`<rect class="b" x="2" y="2" width="296" height="206" rx="8"/><rect class="a" x="16" y="16" width="268" height="26" rx="4"/><rect class="s" x="16" y="58" width="128" height="70" rx="4"/><rect class="g1" x="158" y="62" width="120" height="8" rx="4"/><rect class="g1" x="158" y="78" width="100" height="8" rx="4"/><rect class="g1" x="158" y="94" width="110" height="8" rx="4"/><rect class="a" x="158" y="110" width="60" height="18" rx="9"/><rect class="s" x="16" y="144" width="268" height="40" rx="4"/><text class="m" x="150" y="204" text-anchor="middle">Clean</text>`);
+const AV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23dfe5f7'/%3E%3Ccircle cx='60' cy='46' r='22' fill='%233556c9'/%3E%3Cpath d='M20 120a40 40 0 0 1 80 0z' fill='%233556c9'/%3E%3C/svg%3E";
+const FT="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='140'%3E%3Crect width='320' height='140' fill='%23dfe5f7'/%3E%3Crect x='40' y='80' width='60' height='40' fill='%233556c9'/%3E%3Crect x='110' y='55' width='60' height='65' fill='%237b97f0'/%3E%3Crect x='180' y='95' width='60' height='25' fill='%233556c9'/%3E%3Ccircle cx='260' cy='36' r='16' fill='%23ffd166'/%3E%3C/svg%3E";
+const W=(css,html)=>`<style>\n${css}\n</style>\n${html}`;
+const run=(c,s,u)=>c.split(s).join(u);
+const W0=`.wrap { background-color: #e8eaf0; display: flow-root; }`;
+const bx=(extra,t)=>W(`${W0}\n.box {\n  background-color: #cfe0ff;${extra}\n}`,`<div class="wrap"><div class="box">${t||'Content'}</div></div>`);
+const HC=`<div class="card">\n  <h2>Your Name</h2>\n  <p class="role">Student, Sidon</p>\n  <p>I like building websites and playing football.</p>\n  <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Design</span>\n</div>`;
+const S0=`.card {\n  background-color: #dddddd;\n  color: #aaaaaa;\n  font-family: "Times New Roman", serif;\n  width: 300px;\n}\nh2 { font-size: 12px; }\np { font-size: 10px; line-height: 1; }\n.tag {\n  background-color: #bbbbbb;\n  color: #aaaaaa;\n}`;
+const S1=`.card {\n  background-color: #dddddd;\n  color: #aaaaaa;\n  font-family: Arial, sans-serif;\n  width: 300px;\n}\nh2 { font-size: 24px; }\np { font-size: 16px; line-height: 1.5; }\n.tag {\n  background-color: #bbbbbb;\n  color: #aaaaaa;\n}`;
+const S2=`.card {\n  background-color: #dddddd;\n  color: #aaaaaa;\n  font-family: Arial, sans-serif;\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #3556c9;\n  margin: 20px;\n}\nh2 { font-size: 24px; margin-top: 0; }\np { font-size: 16px; line-height: 1.5; }\n.tag {\n  background-color: #bbbbbb;\n  color: #aaaaaa;\n  padding: 4px 10px;\n  margin-right: 6px;\n}`;
+const S3=`.card {\n  background-color: #ffffff;\n  color: #1c2230;\n  font-family: Arial, sans-serif;\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #3556c9;\n  margin: 20px auto;\n}\nh2 { font-size: 24px; margin-top: 0; }\np { font-size: 16px; line-height: 1.5; }\n.tag {\n  display: inline-block;\n  background-color: #3556c9;\n  color: #ffffff;\n  padding: 4px 12px;\n  margin-right: 6px;\n  border-radius: 12px;\n}`;
+const S4=S3+`\n.card:hover {\n  background-color: #eef2ff;\n}`;
+const PH=`<div class="profile">\n  <h2>Your Name</h2>\n  <img src="photo.jpg" alt="My photo">\n  <p>I am a student from Sidon. I love design and football.</p>\n</div>`;
+const pc=(css)=>{const c=W(css,PH);return c};
+const pcStep=(label,css,why)=>{const c=pc(css);return [label,c,why,run(c,'photo.jpg',AV)]};
+const BH=`<div class="blog-card">\n  <h4>5 Tips for Better Study Habits</h4>\n  <img src="featured.jpg" alt="A desk with books and a laptop">\n  <p>Small daily routines make studying easier. Here are five simple ideas to start today.</p>\n  <a href="#">Read More</a>\n</div>`;
+const bl=(label,css,why)=>{const c=W(css,BH);return [label,c,why,run(c,'featured.jpg',FT)]};
+const B1=`body { background-color: #f4f6ff; font-family: Arial, sans-serif; }\n.blog-card { width: 320px; background-color: white; }\n.blog-card img { width: 100%; }`;
+const B2=`body { background-color: #f4f6ff; font-family: Arial, sans-serif; }\n.blog-card {\n  width: 320px;\n  background-color: white;\n  padding: 20px;\n  margin: 20px auto;\n}\n.blog-card img { width: 100%; }`;
+const B3=B2.replace('margin: 20px auto;','margin: 20px auto;\n  border-radius: 12px;').replace('.blog-card img { width: 100%; }','.blog-card img { width: 100%; border-radius: 8px; }\n.blog-card h4 { font-size: 20px; color: #1c2230; }\n.blog-card p { color: #5b6475; line-height: 1.5; }');
+const B4=B3+`\n.blog-card a {\n  display: inline-block;\n  background-color: #3556c9;\n  color: white;\n  padding: 10px 18px;\n  border-radius: 8px;\n  text-decoration: none;\n}`;
+const VD={
+box:[
+['Content only',bx('','Content'),'The content is the text itself. The box is exactly as big as the content. The grey area is only there to help you see the margin later.'],
+['+ padding',bx('\n  padding: 20px;','Content + padding'),'padding adds space INSIDE the box, between the content and the edge. The background color fills the padding too.'],
+['+ border',bx('\n  padding: 20px;\n  border: 4px solid #3556c9;','Content + padding + border'),'border is a line around the padding and the content.'],
+['+ margin',bx('\n  padding: 20px;\n  border: 4px solid #3556c9;\n  margin: 24px;','Content + padding + border + margin'),'margin adds space OUTSIDE the border, pushing the box away from its neighbors. Margin is always transparent: the grey is the parent behind it.'],
+['Pro tip: total size',W(`.box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid #3556c9;\n  background-color: #cfe0ff;\n  margin-bottom: 10px;\n}\n.fixed { box-sizing: border-box; }`,`<div class="box">Default</div>\n<div class="box fixed">border-box</div>`),'By default, width is only the content: 200 + 20 + 20 (padding) + 5 + 5 (border) = 250px in total. With box-sizing: border-box, the padding and border are counted inside the 200px. Many developers add * { box-sizing: border-box; } to every project.']],
+size:[
+['width &amp; height',W(`.box {\n  width: 250px;\n  height: 80px;\n  background-color: #cfe0ff;\n}`,`<div class="box">250px wide, 80px tall</div>`),'width and height set the size of the content area. Without them, a block is as wide as its container and as tall as its content.'],
+['padding',W(`.a, .b { background-color: #cfe0ff; margin-bottom: 10px; }\n.b { padding: 20px; }`,`<div class="a">No padding: the text touches the edge</div>\n<div class="b">padding: 20px gives the text room</div>`),'padding creates internal space between the content and the border. It makes boxes comfortable to read.'],
+['margin',W(`p { background-color: #cfe0ff; margin: 0; }\n.gap { margin-top: 30px; }`,`<p>Paragraph one</p>\n<p>Paragraph two (no margin)</p>\n<p class="gap">Paragraph three (margin-top: 30px)</p>`),'margin creates external space that separates an element from the others around it.'],
+['border',W(`.box { padding: 10px; margin-bottom: 10px; }\n.a { border: 2px solid #3556c9; }\n.b { border: 3px dashed #c0392b; }\n.c { border-bottom: 4px solid #1b7f5c; }`,`<div class="box a">solid</div>\n<div class="box b">dashed</div>\n<div class="box c">only the bottom border</div>`),'border takes three values: thickness, style (solid, dashed, dotted), and color. You can also set one side only, like border-bottom.']],
+center:[
+['Block, no width',W(`.card {\n  background-color: #cfe0ff;\n  padding: 10px;\n  margin: 0 auto;\n}`,`<div class="card">Am I centered?</div>`),'A block element takes the full width, so there is nothing to center: the card already fills the whole row.'],
+['With a width',W(`.card {\n  width: 200px;\n  background-color: #cfe0ff;\n  padding: 10px;\n}`,`<div class="card">I have a width, but I sit on the left.</div>`),'Once the card has a width, it is narrower than the page, and by default it sits on the left.'],
+['margin: 0 auto',W(`.card {\n  width: 200px;\n  background-color: #cfe0ff;\n  padding: 10px;\n  margin: 0 auto;\n}`,`<div class="card">Now I am centered.</div>`),'auto splits the leftover space equally on the left and right. You need BOTH a width and margin: auto to center a block.'],
+['text-align is different',W(`.card {\n  width: 200px;\n  background-color: #cfe0ff;\n  padding: 10px;\n  text-align: center;\n}`,`<div class="card">The text is centered, the box is not.</div>`),'text-align: center centers the TEXT inside the box. It does not move the box. To center the box, use margin: 0 auto.']],
+disp:[
+['block',W(`div { background-color: #cfe0ff; margin-bottom: 6px; }`,`<div>Block one: takes the full width</div>\n<div>Block two: starts on a new line</div>\n<p>A p tag is a block too.</p>`),'Block elements (div, p, h1, ul…) take the full width and always start on a new line.'],
+['inline',W(`span {\n  background-color: #ffe0a3;\n  width: 200px;\n  height: 60px;\n  padding: 10px;\n}`,`<span>one</span> <span>two</span> <span>three</span>`),'Inline elements (span, a…) sit on the same line and are only as wide as their content. width and height are ignored, and vertical padding does not push other lines away.'],
+['inline-block',W(`span {\n  display: inline-block;\n  background-color: #ffe0a3;\n  width: 80px;\n  height: 50px;\n  padding: 10px;\n}`,`<span>one</span> <span>two</span> <span>three</span>`),'inline-block is a hybrid: the elements stay on the same line, but now width, height, padding, and margin all work.'],
+['Menu links',W(`a {\n  display: inline-block;\n  padding: 10px 20px;\n  margin: 4px;\n  background-color: #3556c9;\n  color: white;\n  text-decoration: none;\n  border-radius: 6px;\n}`,`<a href="#">Home</a>\n<a href="#">About</a>\n<a href="#">Contact</a>`),'This is how menus and buttons are made: links are inline by default, so we make them inline-block to give them padding, margin, and rounded corners.']],
+card:[
+pcStep('1. HTML only',`body { font-family: Arial, sans-serif; background-color: #f4f6ff; }\nimg { width: 100%; }`,'A div with the class profile holds the name (h2), the picture (img), and a short introduction (p). With no styling, it fills the whole page.'),
+pcStep('2. + padding',`body { font-family: Arial, sans-serif; background-color: #f4f6ff; }\n.profile {\n  width: 260px;\n  background-color: white;\n  padding: 20px;\n}\nimg { width: 100%; }`,'We give the card a width and padding, so the content has room inside it.'),
+pcStep('3. + border &amp; margin',`body { font-family: Arial, sans-serif; background-color: #f4f6ff; }\n.profile {\n  width: 260px;\n  background-color: white;\n  padding: 20px;\n  border: 2px solid #3556c9;\n  margin: 20px;\n}\nimg { width: 100%; }`,'The border gives the card a visible edge, and the margin separates it from the page edge.'),
+pcStep('4. Centered',`body { font-family: Arial, sans-serif; background-color: #f4f6ff; }\n.profile {\n  width: 260px;\n  background-color: white;\n  padding: 20px;\n  border: 2px solid #3556c9;\n  margin: 20px auto;\n}\nimg { width: 100%; }`,'margin: 20px auto keeps 20px above and below, and centers the card horizontally.'),
+pcStep('5. Bonus polish',`body { font-family: Arial, sans-serif; background-color: #f4f6ff; }\n.profile {\n  width: 260px;\n  background-color: white;\n  padding: 20px;\n  border: 2px solid #3556c9;\n  border-radius: 12px;\n  margin: 20px auto;\n  text-align: center;\n}\nimg { width: 120px; border-radius: 50%; }\nh2 { color: #3556c9; }`,'Rounded corners, a round picture, centered text, and a colored heading. The text stays easy to read because it is dark on a light background.')],
+blog:[bl('1. Structure',B1,'The card has an h4 title, a featured img, a p summary, and an a link that says Read More (the # is a placeholder).'),bl('2. Padding &amp; margin',B2,'Generous padding inside the card, and a margin around it, with auto to center it.'),bl('3. Card look &amp; fonts',B3,'Rounded corners, a clear title size, and softer text color with comfortable line spacing. (Later you can add a Google Font here.)'),bl('4. Read More button',B4,'The link becomes a button: display: inline-block makes padding work, and the background color, rounded corners, and no underline make it look like a button.')],
+tips:[
+['Visual hierarchy',W(`p, h3, a { font-size: 16px; color: #444444; }`,`<h3>Summer Sale</h3>\n<p>Up to 50% off all shoes this week.</p>\n<a href="#">Shop now</a>`),W(`h3 { font-size: 32px; color: #1c2230; margin-bottom: 4px; }\np { font-size: 16px; color: #5b6475; margin-top: 0; }\na {\n  display: inline-block;\n  background-color: #3556c9;\n  color: white;\n  padding: 10px 18px;\n  border-radius: 6px;\n  text-decoration: none;\n}`,`<h3>Summer Sale</h3>\n<p>Up to 50% off all shoes this week.</p>\n<a href="#">Shop now</a>`),'Which version shows right away what matters most?','Size, color, and placement guide the eye: a big headline first, supporting text second, and a bold button to act.'],
+['Strategic spacing',W(`li { background-color: #eef2ff; margin: 0; padding: 0; }\nul { list-style: none; padding: 0; }`,`<ul>\n  <li>Home</li><li>About</li><li>Projects</li><li>Contact</li>\n</ul>`),W(`li { background-color: #eef2ff; margin-bottom: 8px; padding: 10px 14px; border-radius: 6px; }\nul { list-style: none; padding: 0; }`,`<ul>\n  <li>Home</li><li>About</li><li>Projects</li><li>Contact</li>\n</ul>`),'Which list is easier to scan?','White space reduces clutter and creates order, so each item is easy to see and click.'],
+['Clear typography',W(`p { font-size: 11px; line-height: 1; font-family: "Times New Roman", serif; }`,`<p>Learning web design takes practice. Good typography makes your text easy to read, so visitors stay on your page longer and understand your message.</p>`),W(`p { font-size: 18px; line-height: 1.6; font-family: Arial, sans-serif; }`,`<p>Learning web design takes practice. Good typography makes your text easy to read, so visitors stay on your page longer and understand your message.</p>`),'Which paragraph would you rather read for five minutes?','A readable font, a comfortable size (about 16 to 18px), and good line spacing make long text easy on the eyes.'],
+['Simplicity first',W(`div { padding: 8px; margin: 4px; }\n.a { background-color: #ff6f61; color: yellow; border: 3px dashed purple; }\n.b { background-color: #00c2a8; color: red; border: 3px dotted blue; }\n.c { background-color: orange; color: green; border: 3px solid pink; }`,`<div class="a">Home</div>\n<div class="b">About</div>\n<div class="c">Contact</div>`),W(`div { padding: 8px 12px; margin: 4px 0; background-color: #eef2ff; color: #1c2230; border-left: 4px solid #3556c9; }`,`<div>Home</div>\n<div>About</div>\n<div>Contact</div>`),'Which one feels calmer and more professional?','Fewer colors and styles look cleaner. Use one accent color and let the rest be neutral. Less is often more.']],
+fix:[
+['1. Typography',W(S0,HC),W(S1,HC),'We changed the font, the sizes, and the line spacing. Is it better?','Better, but still hard to read: it still has no space and the colors are too similar.'],
+['2. Box model',W(S1,HC),W(S2,HC),'Now we added padding, a border, and margin. What changed?','The content has room, the card has a clear edge, and the tags are no longer stuck together.'],
+['3. Layout &amp; contrast',W(S2,HC),W(S3,HC),'Dark text on a light background, tags as inline-block, and a centered card.','Strong contrast makes it readable for everyone, and the tags now look like clear labels.'],
+['Bonus: hover',W(S3,HC),W(S4,HC),'Move your mouse over the card on the right.','A small hover effect shows that the card is interactive: here the background changes only while the mouse is over the card.']],
+a11y:[
+['Readable text',W(`p { font-size: 11px; font-weight: 300; }`,`<p>Opening hours: Monday to Friday, 9am to 5pm. Visit us or call to book an appointment.</p>`),W(`p { font-size: 18px; line-height: 1.5; }`,`<p>Opening hours: Monday to Friday, 9am to 5pm. Visit us or call to book an appointment.</p>`),'Which text can everyone read easily?','Large, readable text helps everyone, especially people with low vision or reading difficulties.'],
+['High contrast',W(`body { background-color: #ffffff; color: #bbbbbb; }`,`<h3>Contact us</h3>\n<p>Write to us any time.</p>`),W(`body { background-color: #ffffff; color: #1c2230; }`,`<h3>Contact us</h3>\n<p>Write to us any time.</p>`),'Which one is easier to read in bright sunlight?','Strong contrast helps people with low vision or color blindness, and everyone on a bright screen. A good target is a contrast ratio of at least 4.5 to 1 for normal text. In Chrome, the color picker in Inspect shows the ratio.'],
+['Alt text',`<img src="missing-photo.jpg" width="200">`,`<img src="missing-photo.jpg" alt="A student coding on a laptop" width="200">`,'The picture could not load. Which version still tells the visitor what was there?','Descriptive alt text lets screen reader users, and people with slow connections, understand the image.']]};
+
+s(row(`<div class="tag">Day 5 · Session 5</div><h1>Structure &amp; Style<br>Like a Pro</h1><h3>From Layouts to UI/UX</h3><p>Build clean, user-friendly pages · Fridays &amp; Sundays, 12:00–2:00</p>`,bm),
+'Welcome back. Recap Session 4 in one minute: what is a selector, and what is the difference between a class and an id? This session is long: it works well over two meetings. Part A is the box model and layout (slides 2 to 12). Part B is UI/UX, design tips, fonts, icons, and the cards (slides 13 to 24).');
+
+s(T('Session objectives','By the end of this session, you will…')+cards([['Understand the box model','See how every element is a box with content, padding, border, and margin.','layout'],['Practice spacing','Create a clean visual structure using padding, margin, and display.','layers'],['Apply UI/UX principles','Make pages easier and nicer to use.','compass'],['Build a polished layout','Use your own content in a profile card and a blog card.','users']]),
+'3 min. Say that today is where pages start to look professional. Ask students to open their Session 4 folder in VS Code.');
+
+s(T('The box model','Every HTML element is a box')+row(bm,stack([['file','Content','The text, image, or media inside.'],['layout','Padding','Space between the content and the border.'],['palette','Border','A line around the padding and content.'],['layers','Margin','Space outside the border, between elements.']]))+act('Picture frame:','picture = content, white mat = padding, frame = border, space on the wall = margin.'),
+'About 8 min. Draw the four layers on the board. Ask: where does the background color show? (content and padding, up to the border). Margin is always transparent.');
+
+s(T('The box model in code','Click a tab to add one layer at a time')+vwS('box',['Content only','+ padding','+ border','+ margin','Pro tip: total size']),
+'About 10 min. Predict before you click: how much bigger will the box get? The last tab is the pro tip: default width is the content only, and box-sizing: border-box includes padding and border in the width. Beginners can skip it for now.');
+
+s(T('Live demo: Inspect the box','See and change any element’s box in real time')+row(dev,stack([['cursor','1. Open Inspect and select an element','Press F12, then use the Select Element arrow to click on any element of your web profile.'],['search','2. Find the box model diagram','In the Styles panel (or Computed), scroll to the box diagram. It shows margin, border, padding, and content with their numbers.'],['pen','3. Change the values live','Double-click a number, type a new one, and press Enter. The page changes immediately. A refresh resets it.']])),
+'About 8 min. Do it live on their profile page from Session 4. Hover over the diagram: the browser highlights the margin (orange), the border, the padding (green), and the content (blue) on the page. Change padding from 10 to 40 and let students watch.');
+
+s(T('Sizing &amp; spacing properties','width, height, padding, margin, and border in action')+vwS('size',['width &amp; height','padding','margin','border']),
+'About 10 min. For each tab ask students to predict the output before you click. Point out that padding and margin are the two kinds of space, and ask them to say which one is inside and which is outside.');
+
+s(T('Reading padding and margin shorthand','One value, two values, or four values?')+row(sh,stack([['code','padding: 10px;','One value: all four sides get 10px.'],['pen','padding: 10px 20px;','Two values: top and bottom get 10px, left and right get 20px.'],['layers','padding: 5px 10px 15px 20px;','Four values go clockwise from the top: top 5px, right 10px, bottom 15px, left 20px.']]))+act('Same for margin and border:','margin: 0 auto; means 0 on top and bottom, and auto on left and right.')+lv('use one value for all sides.','use the clockwise order for different sides.'),
+'About 5 min. Have students do the clockwise gesture with a finger: top, right, bottom, left. A common trick is "TRouBLe": Top, Right, Bottom, Left.');
+
+s(T('Centering a box','The most common layout question')+vwS('center',['Block, no width','With a width','margin: 0 auto','text-align is different']),
+'About 5 min. Four tabs tell one story: a block with no width is already full width; with a width it sits on the left; margin 0 auto centers it; text-align centers only the text. This is needed for the profile card task.');
+
+s(T('The display property','block, inline, and inline-block')+row(bif,stack([['layout','block','Full width, starts on a new line (div, p, h1).'],['code','inline','Only as wide as the content, flows on the same line (span, a).'],['layers','inline-block','A hybrid: same line, but width, height, padding, and margin work.']])),
+'About 5 min. Draw the three flows on the board. Ask: is an a tag block or inline? (inline by default). Is a p block or inline? (block).');
+
+s(T('The display property in action','Click a tab to see the code and the result')+vwS('disp',['block','inline','inline-block','Menu links']),
+'About 8 min. The last tab connects everything: links are inline, so we use inline-block to give them padding like buttons. Students will use this in the blog card.');
+
+s(T('Task: build your profile card','Apply the box model to a card')+cards([['Create the card in HTML','A div containing your name (h2 or h3), a placeholder image (img), and a short paragraph (p).','file'],['Apply the box model','padding for inside space, margin for outside space, border for a visible edge.','layout'],['Center your card','Use a width and margin: auto so the card sits in the middle of the page.','compass']])+act('Bonus:','add a background color, and make sure the text stays readable.')+lv('open the starter files and follow the steps in style.css.','use border-radius, a round picture, and text-align: center.'),
+'About 15 min. Share the day5-profile-card folder (index.html, style.css, and style-solution.css to keep for later). Walk around. Common mistakes: margin: auto without a width, forgetting to link style.css, or editing the wrong file.');
+
+s(T('Worked example: the profile card','Follow along, step by step')+vwS('card',['1. HTML only','2. + padding','3. + border &amp; margin','4. Centered','5. Bonus polish']),
+'About 5 min. Show it after they tried the task, or step by step as a guide. Compare with style-solution.css. The picture is a placeholder here; students will use their own photo.jpg.');
+
+s(T('What makes a website easy to use?','Think about the last messy website you visited')+row(mess,clean)+`<div class="c cur"><h3>Discuss with a neighbor: what made the messy one frustrating, and what makes the clean one easy?</h3></div>`,
+'About 5 min. Collect answers on the board and keep them: clutter, tiny text, no alignment, too many colors, no clear button. These become the design tips on the next slides.');
+
+s(T('UI vs UX','The two sides of web design')+`<div class="g" style="grid-template-columns:1fr 1fr"><div class="c cur">${ib('palette')}<h3>User Interface (UI)</h3><p>How it looks: what users see and touch.</p><ul><li>Colors and typography</li><li>Layout and grids</li><li>Buttons and icons</li><li>Responsiveness on different screens</li></ul></div><div class="c cur">${ib('compass')}<h3>User Experience (UX)</h3><p>How it feels: the whole journey and satisfaction.</p><ul><li>Navigation ease</li><li>Information architecture (logical organization)</li><li>Accessibility for everyone</li><li>Efficiency: reaching a goal quickly</li></ul></div></div>`+act('Example:','a blue rounded button is UI. Finding the checkout in two clicks instead of six is UX. Like a restaurant: the decoration is UI, and getting your food quickly and correctly is UX.'),
+'About 6 min. Ask for one example of good UI and one example of good UX from apps they use every day (a phone app, a delivery app). They are different: a beautiful app can still be slow or confusing.');
+
+s(T('Design tips you need to use','Visual hierarchy, spacing, typography, simplicity')+vwC('tips',['Visual hierarchy','Strategic spacing','Clear typography','Simplicity first']),
+'About 10 min. Make each tab a vote: left or right? Then press Show answer. Link every tip to the messy website discussion.');
+
+s(T('Task: fix your messy card','Three steps to clean it up')+cards([['1. Refine typography','Choose a clean, readable font. Adjust the sizes and line spacing.','pen'],['2. Apply the box model','Add padding for breathing room, a border for an edge, and margin between elements.','layout'],['3. Layout &amp; contrast','Use display to improve the arrangement, and make sure the text and background have strong contrast.','palette']])+act('Bonus:','add a hover effect (change the background or border when the mouse is over the card) or add a fitting emoji.')+lv('follow the steps in the style.css comments.','make a second version with a different color theme.'),
+'About 15 min. Share the day5-messy-card folder. The card is intentionally ugly. Students only edit style.css. Keep style-solution.css for after the activity.');
+
+s(T('From messy to clean','Each tab shows one fix, before and after')+vwC('fix',['1. Typography','2. Box model','3. Layout &amp; contrast','Bonus: hover'],'Before','After'),
+'About 8 min. Show after the task. Tab 3 is the big jump: dark text on a light background. Ask what the tags needed inline-block for (padding and margin work fully).');
+
+s(T('Fonts: Google Fonts','Choose one or two clean fonts')+row(pre(`<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2 {
+  font-weight: 600;
+}`),stack([['search','1. Pick a font','Go to fonts.google.com and choose a clean font that fits your page (for example Poppins, Roboto, or Open Sans).'],['code','2. Copy the link tag','Select the weights you need (like 400 and 600), copy the link tag, and paste it in your head.'],['pen','3. Use it in CSS','Write the font name in font-family, with a backup like sans-serif.']]))+act('Tips:','Selection: 1 or 2 legible fonts. Hierarchy: different sizes and weights for headings and body. Legibility: good contrast and line-height.'),
+'About 5 min. Google Fonts needs internet access. Show fonts.google.com live. Rule: no more than two fonts per page. Always keep a backup font in case it does not load.');
+
+s(T('Icons: Font Awesome','Visual cues that support your text')+row(pre(`<head>
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<p><i class="fa-solid fa-envelope"></i> hello@example.com</p>
+<p><i class="fa-solid fa-phone"></i> +961 00 000 000</p>
+<p><i class="fa-solid fa-location-dot"></i> Sidon, Lebanon</p>`),`<div class="c"><div class="tag">What it looks like</div><div style="display:grid;gap:10px;margin-top:10px"><div style="display:flex;gap:10px;align-items:center">${ib('mail')}<span>hello@example.com</span></div><div style="display:flex;gap:10px;align-items:center">${ib('phone')}<span>+961 00 000 000</span></div><div style="display:flex;gap:10px;align-items:center">${ib('pin')}<span>Sidon, Lebanon</span></div></div></div>`)+`<div class="g">${[['Relevance','Icons should clearly relate to the content or action: mail for email, phone for phone, pin for location.'],['Consistency','Keep one style (all solid or all outline) and one size.'],['Support, don’t replace','Icons complement text. Keep the words for important information.']].map(([h,p])=>`<div class="c"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`,
+'About 5 min. The picture shows the idea with our own icons: in your page the icons come from Font Awesome. Find icon names at fontawesome.com/icons (free icons use fa-solid). Check the current version on the Font Awesome site, because the link above is pinned to version 6.5.1.');
+
+s(T('Task: style your card with icons and a great font','Apply Google Fonts and Font Awesome to the profile card')+row(pre(`<div class="profile">
+  <h2><i class="fa-solid fa-user"></i> Your Name</h2>
+  <p><i class="fa-solid fa-envelope"></i> you@example.com</p>
+  <p><i class="fa-solid fa-phone"></i> +961 00 000 000</p>
+  <p><i class="fa-solid fa-location-dot"></i> Sidon</p>
+</div>
+
+.profile i {
+  color: #3556c9;
+  margin-right: 8px;
+}`),stack([['code','Add both link tags','The Google Fonts link and the Font Awesome link go in the head.'],['pen','Use the font','font-family: your chosen font on the body or on the card.'],['users','Add icons','An i tag with the Font Awesome class, next to your name or contact details.']]))+act('Check:','same icon style, same size, and the text is still there next to each icon.'),
+'About 10 min. Students need internet. If a font or icon does not appear: check the link tag in the head, the spelling of the class name, and the internet connection.');
+
+s(T('Task: build a blog post preview card','Structure, an action link, and polish')+vwS('blog',['1. Structure','2. Padding &amp; margin','3. Card look &amp; fonts','4. Read More button'])+act('Your turn:','use the day5-blog-card starter and write your own post title and summary.'),
+'About 15 min. The picture here is a drawing; students use their own featured.jpg or the alt text shows. The Read More link goes to # for now (a placeholder). The key idea: display: inline-block turns the link into a button.');
+
+s(T('Accessibility = better design','Good design is inclusive design')+act('Remember:','good design is inclusive design.')+vwC('a11y',['Readable text','High contrast','Alt text']),
+'About 8 min. Do each tab as a vote, then press Show answer. For contrast: in Chrome Inspect, click a color swatch in the Styles panel, and the picker shows the contrast ratio.');
+
+s(T('Reflect &amp; share','Peer review, then one insight for the group')+cards([['Peer review','Swap with a classmate and review each other’s card.','users'],['What is clear and attractive?','Name two things that work well in the design.','check'],['What could be better?','Think about design, usability, and accessibility.','search'],['Share one insight','A challenge you solved, or feedback you received.','pen']])+act('Format:','5 minutes of peer review, then 3 or 4 students share one insight with the whole group.'),
+'About 8 min. Give a checklist: Is the text easy to read? Is there enough space? Is there a clear main action? Does the picture have alt text? Be kind and specific.');
+
+s(T('Wrap-up &amp; what’s next','Today you learned')+cards([['The box model','Content, padding, border, and margin, and how to inspect them.','layout'],['Layout properties','width, height, display, and centering with margin: auto.','layers'],['UI and UX','Design tips, typography, fonts, icons, and accessibility.','palette'],['Next: Session 6','Bootstrap basics: build faster with pre-made components and a grid.','rocket']])+`<p><b style="color:var(--tx)">Keep your cards:</b> next session we rebuild a similar page with Bootstrap and compare.</p>`,
+'2 min. Ask what was the most surprising thing. Remind them to save all folders. Next session needs internet because Bootstrap loads from a CDN.');
+
+const D=document.getElementById('deck');let i=0;
+S.forEach(x=>{const e=document.createElement('section');e.className='sl';e.innerHTML=x.b;D.appendChild(e)});
+const el=[...D.children];
+function go(n){i=Math.max(0,Math.min(S.length-1,n));el.forEach((e,k)=>e.classList.toggle('on',k===i));
+document.getElementById('pf').style.width=((i+1)/S.length*100)+'%';document.getElementById('ct').textContent=(i+1)+' / '+S.length;
+document.getElementById('ntx').textContent=S[i].n||'No notes for this slide.'}
+const nx=()=>go(i+1),pv=()=>go(i-1);
+document.getElementById('nx').onclick=nx;document.getElementById('pv').onclick=pv;
+const tn=()=>document.getElementById('nt').classList.toggle('on');
+const tf=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.getElementById('nb').onclick=tn;document.getElementById('fs').onclick=tf;
+document.querySelectorAll('.q').forEach(q=>q.onclick=()=>q.classList.toggle('open'));
+addEventListener('keydown',e=>{const k=e.key;
+if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();nx()}
+else if(k==='ArrowLeft'||k==='PageUp')pv();
+else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+else if(k==='n'||k==='N')tn();else if(k==='f'||k==='F')tf()});
+const BASE='<style>body{font-family:Arial,sans-serif;padding:10px;font-size:15px;color:#1c2230}</style>';
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.querySelectorAll('.vw').forEach(v=>{const it=VD[v.dataset.id],cmp=v.classList.contains('cmp'),pres=v.querySelectorAll('pre'),ifs=v.querySelectorAll('iframe'),why=v.querySelector('.why'),ans=v.querySelector('.ans'),btns=v.querySelectorAll('.tb button');
+function tab(k){const x=it[k];if(cmp){pres[0].innerHTML=esc(x[1]);pres[1].innerHTML=esc(x[2]);ifs[0].srcdoc=BASE+x[1];ifs[1].srcdoc=BASE+x[2];why.textContent=x[3];ans.textContent=x[4];ans.style.display='none'}else{pres[0].innerHTML=esc(x[1]);ifs[0].srcdoc=BASE+(x[3]||x[1]);why.textContent='Why use it: '+x[2]}btns.forEach((b,j)=>b.classList.toggle('on',j===k))}
+btns.forEach((b,k)=>b.onclick=()=>tab(k));const r=v.querySelector('.rev');if(r)r.onclick=()=>{ans.style.display=ans.style.display==='none'?'block':'none'};tab(0)});
+document.querySelectorAll('.vt').forEach(v=>{const it=VD[v.dataset.id],pres=v.querySelectorAll('pre'),f=v.querySelector('iframe'),why=v.querySelector('.why'),btns=v.querySelectorAll('.tb button');
+function tab(k){const x=it[k];pres[0].innerHTML=esc(x[1]);pres[1].innerHTML=esc('<!-- index.html -->\n<head>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n'+x[2].split('\n').map(l=>'  '+l).join('\n')+'\n</body>');f.srcdoc=BASE+'<style>'+x[1]+'</style>'+x[2];why.textContent=x[3];btns.forEach((b,j)=>b.classList.toggle('on',j===k))}
+btns.forEach((b,k)=>b.onclick=()=>tab(k));tab(0)});
+go(0);
+</script>
+</body>
+</html>
