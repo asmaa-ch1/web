@@ -1,0 +1,34 @@
+/* SOLUTION: look at this only after you tried! */
+
+.card {
+  background-color: #ffffff;        /* STEP 3: light background */
+  color: #1c2230;                   /* STEP 3: dark text = strong contrast */
+  font-family: Arial, sans-serif;   /* STEP 1: clean font */
+  width: 300px;
+  padding: 20px;                    /* STEP 2: space inside */
+  border: 2px solid #3556c9;        /* STEP 2: visible edge */
+  margin: 20px auto;                /* STEP 2 + 3: space outside, centered */
+}
+
+h2 {
+  font-size: 24px;                  /* STEP 1 */
+  margin-top: 0;
+}
+
+p {
+  font-size: 16px;                  /* STEP 1 */
+  line-height: 1.5;                 /* STEP 1 */
+}
+
+.tag {
+  display: inline-block;            /* STEP 3: so padding and margin work fully */
+  background-color: #3556c9;
+  color: #ffffff;
+  padding: 4px 12px;                /* STEP 2 */
+  margin-right: 6px;                /* STEP 2 */
+  border-radius: 12px;
+}
+
+.card:hover {                       /* BONUS */
+  background-color: #eef2ff;
+}
