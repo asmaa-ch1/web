@@ -23,6 +23,8 @@ pre{padding:14px;font-size:14px;line-height:1.5;overflow:auto;max-height:46vh;co
 .how{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-top:20px}
 .how li{color:var(--mu);margin:.3em 0 .3em 1.2em;line-height:1.5}
 a.home{color:var(--ac)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.jump a{display:inline-block;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--ac);text-decoration:none;font-size:13px}.jump a:hover{border-color:var(--ac)}
+section{scroll-margin-top:12px}section.hl h2{color:var(--ac)}section.hl .file:first-of-type{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
 </style>
 </head>
 <body>
@@ -34,6 +36,7 @@ a.home{color:var(--ac)}
 <li>For each file, click <b>Copy code</b>, create a new file in VS Code with the same name, and paste. Or click <b>Download</b> to save the file, then move it into your folder.</li>
 <li>Keep files that belong together in the <b>same folder</b>.</li>
 <li>Open the HTML file with Live Server and see the result.</li></ol></div>
+<div class="jump" id="jump"></div>
 <section id="with-and-without"><div class="tag">Session 1</div><h2>HTML, CSS and JS: with and without</h2><p>Three versions of the same page: HTML only, then + CSS, then + JavaScript.</p>
 <div class="file"><div class="fh"><b>1-html-only.html</b><span><button class="b cp">Copy code</button><button class="b alt dl" data-n="1-html-only.html">Download</button></span></div><pre>&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -1520,6 +1523,15 @@ document.querySelectorAll('.cp').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('.dl').forEach(function(b){b.onclick=function(){
  var t=b.closest('.file').querySelector('pre').textContent,a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=b.dataset.n;document.body.appendChild(a);a.click();a.remove();}});
+
+(function(){
+ var j=document.getElementById('jump');
+ document.querySelectorAll('section[id]').forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('.tag').textContent+': '+s.querySelector('h2').textContent;j.appendChild(a)});
+ function go(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var e=document.getElementById(id);if(!e)return;
+  document.querySelectorAll('section.hl').forEach(function(x){x.classList.remove('hl')});
+  e.classList.add('hl');e.scrollIntoView();}
+ go();window.addEventListener('load',go);window.addEventListener('hashchange',go);
+})();
 </script>
 </body>
 </html>
