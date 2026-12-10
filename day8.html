@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Development Workshop – Day 8: GitHub Pages</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1c2230;--mu:#5b6475;--ac:#3556c9;--soft:#e8edfb;--bd:#d9dde5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1d212c;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#7b97f0;--soft:#232a40;--bd:#2e3442}}
+:root[data-theme="dark"]{--bg:#14171f;--card:#1d212c;--tx:#e8eaf0;--mu:#9aa3b5;--ac:#7b97f0;--soft:#232a40;--bd:#2e3442}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.sl{position:absolute;inset:0 0 44px;padding:4vh 6vw;display:none;flex-direction:column;justify-content:center;gap:2vh;overflow-y:auto}
+.sl.on{display:flex}
+h1{font-size:clamp(34px,6vw,72px);line-height:1.08;color:var(--tx)}
+h2{font-size:clamp(24px,3.6vw,44px);line-height:1.12;padding-bottom:1.2vh;border-bottom:2px solid var(--bd)}
+h3{font-size:clamp(15px,1.8vw,22px);margin:.2em 0}
+p,li{font-size:clamp(13px,1.55vw,20px);line-height:1.45;color:var(--mu)}
+.tag{font-size:clamp(11px,1.2vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4vw}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+@media (max-width:800px){.row{grid-template-columns:1fr}}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.3vw}
+.c.cur{border:2px solid var(--ac)}
+.ib{width:clamp(34px,3.6vw,48px);height:clamp(34px,3.6vw,48px);border-radius:10px;background:var(--soft);color:var(--ac);display:flex;align-items:center;justify-content:center;margin-bottom:.6vh}
+.ic{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib .ic{width:58%;height:58%}
+.n{font-size:clamp(20px,2.6vw,34px);font-weight:700;color:var(--ac)}
+ul{padding-left:1.2em;display:grid;gap:.5vh}
+.lv{font-size:clamp(12px,1.3vw,17px);color:var(--mu);border-left:3px solid var(--ac);padding-left:1vw}.lv b{color:var(--tx)}
+.fl{display:flex;align-items:stretch;gap:.8vw}.fl>.c{flex:1}.fl>.ic{width:2.4vw;min-width:22px;align-self:center;color:var(--ac)}
+.q{cursor:pointer}.q .a{display:none;color:var(--ac);font-weight:600;margin-top:.6em;font-size:clamp(13px,1.5vw,19px)}.q.open .a{display:block}.q .h{font-size:12px;color:var(--mu)}
+.ctr{text-align:center}.ctr .n{display:block;font-size:clamp(28px,3.6vw,46px);margin-bottom:.3vh}
+.flip{perspective:1000px;height:clamp(170px,26vh,230px)}.fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.flip.open .fi{transform:rotateY(180deg)}.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center}.fb{transform:rotateY(180deg);background:var(--ac);border-color:var(--ac)}.fb h3,.fb p{color:#fff}
+.fn{font-size:clamp(11px,1.15vw,14px)}
+svg.fig{width:100%;height:auto;max-height:46vh;display:block}
+.fig text{font-family:inherit;fill:var(--tx);font-size:13px}.fig .m{fill:var(--mu);font-size:11px}
+.fig .b{fill:var(--card);stroke:var(--bd);stroke-width:1.5}.fig .s{fill:var(--soft);stroke:var(--ac);stroke-width:1.3}.fig .a{fill:var(--ac)}.fig .l{stroke:var(--ac);stroke-width:2;fill:none}.fig .g1{fill:var(--bd)}
+.fig .mt{fill:#fff;font-size:11px;font-weight:700}
+.tb{display:flex;gap:8px;flex-wrap:wrap}.tb button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:clamp(12px,1.4vw,18px)}.tb button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:1.2vw;font-size:clamp(10px,1.2vw,15px);color:var(--tx);overflow:auto;max-height:46vh;line-height:1.4}iframe{width:100%;height:42vh;border:1px solid var(--bd);border-radius:10px;background:#fff}
+.st{padding-left:1.2em;display:grid;gap:.5vh}.st li{font-size:clamp(12px,1.3vw,17px)}
+.tbb{border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:clamp(12px,1.4vw,18px);align-self:flex-start}
+.ans{color:var(--ac);font-weight:600}.cmp pre{min-height:17vh;max-height:17vh;font-size:clamp(9px,1.05vw,13px);margin-bottom:1vh}.cmp iframe{height:19vh}.vw{display:flex;flex-direction:column;gap:1.2vh}
+.vt{display:flex;flex-direction:column;gap:1.2vh}.vt iframe{height:46vh}.ib{flex-shrink:0}.k1{color:var(--ac);font-weight:700}.k2{color:#0f766e}.k3{color:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k2{color:#5eead4}:root:not([data-theme="light"]) .k3{color:#fbbf24}}
+:root[data-theme="dark"] .k2{color:#5eead4}:root[data-theme="dark"] .k3{color:#fbbf24}
+.row>*{min-width:0}.vw[data-id="card"] iframe{height:50vh}.vw[data-id="blog"] iframe{height:40vh}.vw[data-id="a11y"] iframe{height:22vh}.cmp pre{min-height:8vh;max-height:8vh}.cmp iframe{height:38vh}.sl{justify-content:flex-start}.sl>:first-child{margin-top:auto}.sl>:last-child{margin-bottom:auto}
+.vd{display:flex;flex-direction:column;gap:1.2vh}.vd pre{max-height:26vh}.vd .row{align-items:start}.row>*{min-width:0}.cmp pre{min-height:8vh;max-height:8vh}
+#bar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--card);border-top:1px solid var(--bd);z-index:5}
+#bar button{border:0;background:var(--ac);color:#fff;width:34px;height:30px;border-radius:8px;font-size:18px;cursor:pointer}
+#bar button.s{background:transparent;color:var(--mu);width:auto;font-size:13px;padding:0 6px}
+#pr{flex:1;height:5px;background:var(--bd);border-radius:3px;overflow:hidden}#pf{height:100%;width:0;background:var(--ac)}
+#ct{font-size:13px;color:var(--mu);min-width:52px;text-align:center}
+#nt{position:fixed;left:2vw;right:2vw;bottom:54px;background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:12px 16px;display:none;z-index:6;max-height:28vh;overflow:auto}
+#nt.on{display:block}#nt p{font-size:15px;color:var(--tx)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3556c9"/></marker>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2 0 0 0-2.5-1.5c-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2A2.5 2 0 0 1 9.5 15M12 6v2M12 16v2"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 20h20"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3 9 9 0 0 0-8-11z"/><path d="M8 11h.01M12 7.5h.01M16 11h.01"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5L13.5 13.5 8.5 15.5 10.5 10.5z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14 4c4 0 6 2 6 6-2 4-5 7-8 8l-4-4c1-3 4-8 6-10zM9 14l-4 4M8 19l-3 0M5 16l0 3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 6"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8M6 7h4M17 3c-2 2-3 5-3 8h3v10"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+</defs></svg>
+<div id="deck"></div>
+<div id="nt"><p id="ntx"></p></div>
+<div id="bar"><button id="pv" aria-label="Previous">←</button><button id="nx" aria-label="Next">→</button><div id="pr"><div id="pf"></div></div><span id="ct"></span><button class="s" id="nb">Notes (N)</button><button class="s" id="fs">Fullscreen (F)</button></div>
+<script>
+const S=[];const s=(b,n)=>S.push({b,n:n||''});
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const ib=n=>`<div class="ib">${ic(n)}</div>`;
+const cards=a=>`<div class="g">${a.map(([h,p,i])=>`<div class="c">${ib(i)}<h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
+const lv=(b,a)=>`<div class="lv"><b>Beginner:</b> ${b} &nbsp; <b>Going further:</b> ${a}</div>`;
+const T=(t,x)=>`<div class="tag">${t}</div><h2>${x}</h2>`;
+const row=(l,r)=>`<div class="row"><div>${l}</div><div>${r}</div></div>`;
+const fig=(v,b)=>`<svg class="fig" viewBox="${v}">${b}</svg>`;
+const ico=(n,x,y,w)=>`<use href="#i-${n}" x="${x}" y="${y}" width="${w}" height="${w}" class="ic" style="fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/>`;
+const mk=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="9" class="a"/><text x="${x}" y="${y+4}" text-anchor="middle" class="mt">${n}</text>`;
+
+/* reusable figures */
+const anat=fig('0 0 320 230',`<rect class="b" x="2" y="2" width="316" height="226" rx="8"/><rect class="s" x="12" y="12" width="296" height="32" rx="4"/><text x="24" y="33">Header</text><text class="m" x="250" y="33">logo · title</text><rect class="s" x="12" y="50" width="296" height="22" rx="4"/><text x="24" y="66">Navigation (nav)</text><rect class="s" x="12" y="78" width="296" height="104" rx="4"/><text x="24" y="98">Main content</text><rect class="g1" x="24" y="108" width="170" height="8" rx="3"/><rect class="g1" x="24" y="124" width="140" height="8" rx="3"/><rect class="g1" x="24" y="140" width="160" height="8" rx="3"/><rect class="b" x="212" y="104" width="86" height="64" rx="4"/><rect class="s" x="12" y="188" width="296" height="30" rx="4"/><text x="24" y="208">Footer</text><text class="m" x="212" y="208">© · contact · links</text>`);
+const shop=fig('0 0 360 250',`<rect class="b" x="2" y="2" width="356" height="246" rx="8"/><rect class="g1" x="12" y="12" width="50" height="24" rx="4"/><rect class="b" x="74" y="12" width="150" height="24" rx="12"/>${ico('search',200,16,16)}<rect class="b" x="234" y="12" width="52" height="24" rx="4"/><text x="244" y="29" class="m">Login</text><rect class="b" x="294" y="12" width="52" height="24" rx="4"/>${ico('cart',308,15,18)}<rect class="s" x="12" y="44" width="334" height="20" rx="4"/><text x="22" y="58" class="m">Menu · Categories · Deals</text><rect class="b" x="12" y="72" width="334" height="62" rx="4"/>${ico('image',166,84,36)}${[0,1,2].map(i=>`<rect class="b" x="${12+i*113}" y="142" width="108" height="96" rx="4"/><rect class="g1" x="${20+i*113}" y="150" width="92" height="44" rx="3"/><rect class="g1" x="${20+i*113}" y="202" width="60" height="7" rx="3"/><rect class="s" x="${20+i*113}" y="216" width="40" height="14" rx="3"/>`).join('')}${mk(20,58,1)}${mk(190,40,2)}${mk(30,126,3)}${mk(330,200,4)}${mk(256,8,5)}${mk(338,8,6)}`);
+const tri=fig('0 0 450 150',[['HTML','structure',0,0],['+ CSS','style',1,1],['+ JavaScript','behavior',2,2]].map(([a,b,k,l])=>{const x=k*150+5;return `<rect class="b" x="${x}" y="4" width="130" height="100" rx="6"/>`+(l?`<rect class="a" x="${x+8}" y="12" width="114" height="16" rx="3"/><rect class="s" x="${x+8}" y="34" width="50" height="40" rx="3"/>`:`<rect x="${x+8}" y="12" width="114" height="16" rx="3" fill="none" stroke="var(--mu)" stroke-dasharray="3 2"/><rect x="${x+8}" y="34" width="50" height="40" rx="3" fill="none" stroke="var(--mu)" stroke-dasharray="3 2"/>`)+`<rect class="g1" x="${x+66}" y="38" width="54" height="6" rx="3"/><rect class="g1" x="${x+66}" y="50" width="44" height="6" rx="3"/>`+(l==2?`<rect class="a" x="${x+66}" y="64" width="46" height="16" rx="8"/>${ico('cursor',x+100,70,18)}`:'')+`<text x="${x+65}" y="126" text-anchor="middle" style="font-weight:700">${a}</text><text class="m" x="${x+65}" y="142" text-anchor="middle">${b}</text>`}).join(''));
+const jour=fig('0 0 560 190',`<rect class="s" x="10" y="30" width="140" height="100" rx="10"/>${ico('monitor',60,44,40)}<text x="80" y="112" text-anchor="middle" style="font-weight:700">Browser</text><rect class="s" x="410" y="30" width="140" height="100" rx="10"/>${ico('server',460,44,40)}<text x="480" y="112" text-anchor="middle" style="font-weight:700">Server</text><path class="l" d="M155 64H402" marker-end="url(#ah)"/><text x="278" y="55" text-anchor="middle">① Request: the URL</text><path class="l" d="M405 100H158" marker-end="url(#ah)"/><text x="278" y="124" text-anchor="middle">② Response: HTML, CSS, JS</text><text class="m" x="80" y="156" text-anchor="middle">③ Renders the page</text><text class="m" x="480" y="156" text-anchor="middle">Stores the files</text>`);
+const range=fig('0 0 560 150',`<line x1="30" y1="70" x2="530" y2="70" stroke="var(--bd)" stroke-width="8" stroke-linecap="round"/><line x1="64" y1="70" x2="500" y2="70" stroke="var(--ac)" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/><circle cx="64" cy="70" r="7" class="a"/><circle cx="223" cy="70" r="11" class="a"/><circle cx="500" cy="70" r="7" class="a"/><text x="64" y="104" text-anchor="middle" style="font-weight:700">&lt; $49K</text><text class="m" x="64" y="120" text-anchor="middle">lowest 10%</text><text x="223" y="40" text-anchor="middle" style="font-weight:700">~$91K</text><text class="m" x="223" y="104" text-anchor="middle">median</text><text x="500" y="104" text-anchor="middle" style="font-weight:700">&gt; $163K</text><text class="m" x="500" y="120" text-anchor="middle">top 10%</text>`);
+const insp=fig('0 0 380 230',`<rect class="b" x="2" y="2" width="376" height="226" rx="8"/><path d="M2 30h376" stroke="var(--bd)"/><circle cx="16" cy="16" r="4" class="g1"/><circle cx="30" cy="16" r="4" class="g1"/><circle cx="44" cy="16" r="4" class="g1"/><rect class="g1" x="64" y="9" width="180" height="14" rx="7"/><rect class="s" x="12" y="40" width="170" height="26" rx="3"/><rect class="g1" x="12" y="72" width="170" height="14" rx="3"/><rect class="b" x="12" y="92" width="170" height="90" rx="3"/><rect class="s" x="12" y="188" width="170" height="30" rx="3"/><path d="M192 30v198" stroke="var(--bd)"/><text class="m" x="202" y="50">Elements · Styles</text><text x="202" y="76" style="font-family:monospace;font-size:12px">&lt;body&gt;</text><text x="212" y="96" style="font-family:monospace;font-size:12px;font-weight:700">&lt;header&gt;</text><rect x="206" y="82" width="104" height="18" rx="3" fill="var(--ac)" fill-opacity=".18"/><text x="212" y="116" style="font-family:monospace;font-size:12px">&lt;nav&gt;</text><text x="212" y="136" style="font-family:monospace;font-size:12px">&lt;main&gt;</text><text x="212" y="156" style="font-family:monospace;font-size:12px">&lt;footer&gt;</text><text class="m" x="202" y="186" style="font-family:monospace">header { color: …; }</text>`);
+const venn=fig('0 0 320 240',`<circle cx="120" cy="90" r="66" class="s" fill-opacity=".5"/><circle cx="200" cy="90" r="66" class="s" fill-opacity=".5"/><circle cx="160" cy="154" r="66" class="s" fill-opacity=".5"/><text x="92" y="82" text-anchor="middle" style="font-weight:700">Content</text><text x="228" y="82" text-anchor="middle" style="font-weight:700">Design</text><text x="160" y="190" text-anchor="middle" style="font-weight:700">Technology</text><text x="160" y="122" text-anchor="middle" class="m">Website</text>`);
+const fb=fig('0 0 420 170',`<rect class="s" x="10" y="20" width="140" height="100" rx="10"/>${ico('monitor',60,34,40)}<text x="80" y="100" text-anchor="middle" style="font-weight:700">Front-end</text><text class="m" x="80" y="114" text-anchor="middle">in the browser</text><rect class="s" x="270" y="20" width="140" height="100" rx="10"/>${ico('server',320,34,40)}<text x="340" y="100" text-anchor="middle" style="font-weight:700">Back-end</text><text class="m" x="340" y="114" text-anchor="middle">on the server</text><path class="l" d="M155 55H262" marker-end="url(#ah)"/><path class="l" d="M265 85H158" marker-end="url(#ah)"/><text class="m" x="210" y="146" text-anchor="middle">requests and data</text>`);
+
+const hero=fig('0 0 360 270',`<rect class="b" x="20" y="8" width="320" height="156" rx="10"/><path d="M20 36h320" stroke="var(--bd)"/><circle cx="38" cy="22" r="4" class="g1"/><circle cx="52" cy="22" r="4" class="g1"/><circle cx="66" cy="22" r="4" class="g1"/>${ico('code',140,52,80)}${[['HTML','structure'],['CSS','style'],['JS','behavior']].map(([a,b],k)=>`<rect class="s" x="${20+k*112}" y="184" width="96" height="70" rx="12"/><text x="${68+k*112}" y="216" text-anchor="middle" style="font-weight:800;font-size:22px">${a}</text><text class="m" x="${68+k*112}" y="238" text-anchor="middle">${b}</text>`).join('')}`);
+const range2=fig('0 0 560 170',`<line x1="30" y1="80" x2="530" y2="80" stroke="var(--bd)" stroke-width="8" stroke-linecap="round"/><line x1="74" y1="80" x2="107" y2="80" stroke="var(--ac)" stroke-width="8" stroke-linecap="round"/><line x1="120" y1="80" x2="488" y2="80" stroke="var(--ac)" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ah)"/><circle cx="74" cy="80" r="7" class="a"/><circle cx="89" cy="80" r="10" class="a"/><circle cx="107" cy="80" r="7" class="a"/><circle cx="504" cy="80" r="7" class="a"/><text x="89" y="52" text-anchor="middle" style="font-weight:700">~$940</text><text x="60" y="114" style="font-weight:700">Lebanon today</text><text class="m" x="60" y="130">~$700–$1,200 / month</text><text class="m" x="300" y="68" text-anchor="middle">Remote work for clients abroad can reach much higher</text><text x="530" y="114" text-anchor="end" style="font-weight:700">US median</text><text class="m" x="530" y="130" text-anchor="end">~$7.6K / month</text>`);
+/* slides */
+const E=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const pre=t=>`<pre style="max-height:none">${E(t)}</pre>`;
+const act=(t,x)=>`<div class="lv"><b>${t}</b> ${x}</div>`;
+const stack=a=>`<div class="g" style="grid-template-columns:1fr">${a.map(([i,h,p])=>`<div class="c" style="display:flex;gap:1vw;align-items:center">${ib(i)}<div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>`;
+const steps=a=>`<div class="g" style="grid-template-columns:1fr;gap:.8vw">${a.map(([h,p],i)=>`<div class="c" style="display:flex;gap:1vw;align-items:center;padding:.7vw 1vw"><span class="n" style="min-width:2.2ch;text-align:center">${i+1}</span><div><h3 style="margin:0;font-size:clamp(14px,1.55vw,20px)">${h}</h3><p style="font-size:clamp(11px,1.25vw,16px);margin:0">${p}</p></div></div>`).join('')}</div>`;
+const vwS=(id,l)=>`<div class="vw" data-id="${id}"><div class="tb">${l.map(x=>`<button>${x}</button>`).join('')}</div><div class="row"><div><div class="tag">Code</div><pre style="max-height:40vh"></pre></div><div><div class="tag">Output</div><iframe sandbox="allow-scripts" title="Output"></iframe></div></div><p class="why"></p></div>`;
+const vd=(id,l)=>`<div class="vd" data-id="${id}"><div class="tb">${l.map(x=>`<button>${x}</button>`).join('')}</div><div class="row"><div><div class="tag">Your repository</div><pre></pre></div><div><div class="tag">Your HTML</div><pre></pre></div></div><p class="why" style="color:var(--tx);font-weight:600"></p><button class="tbb rev">Show answer</button><p class="ans"></p></div>`;
+const gitfig=fig('0 0 360 250',`<rect class="b" x="2" y="2" width="356" height="246" rx="10"/><path d="M2 30h356" stroke="var(--bd)"/><circle cx="16" cy="16" r="4" class="g1"/><circle cx="30" cy="16" r="4" class="g1"/><circle cx="44" cy="16" r="4" class="g1"/><rect class="s" x="62" y="8" width="280" height="16" rx="8"/><text x="72" y="20" style="font-size:11px;font-family:monospace">https://yourname.github.io/portfolio</text><rect class="a" x="14" y="44" width="332" height="26" rx="4"/><rect class="s" x="14" y="80" width="332" height="62" rx="4"/><rect class="g1" x="34" y="96" width="150" height="9" rx="4"/><rect class="g1" x="34" y="112" width="110" height="7" rx="3"/>`+[0,1,2].map(i=>`<rect class="b" x="${14+i*113}" y="152" width="106" height="78" rx="6"/><rect class="g1" x="${22+i*113}" y="162" width="60" height="8" rx="3"/><rect class="g1" x="${22+i*113}" y="178" width="88" height="6" rx="3"/>`).join(''));
+const hist=fig('0 0 540 170',`<line x1="30" y1="70" x2="510" y2="70" stroke="var(--bd)" stroke-width="3"/>`+[['Initial upload','Mon'],['Add navbar','Tue'],['Fix image path','Thu'],['Add README','Sat']].map(([t,d],i)=>{const x=60+i*140;return `<circle cx="${x}" cy="70" r="9" class="a"/><text x="${x}" y="46" text-anchor="middle" style="font-weight:700;font-size:13px">${t}</text><text class="m" x="${x}" y="100" text-anchor="middle">${d}</text>`}).join('')+`<text class="m" x="270" y="150" text-anchor="middle">Every commit is a saved snapshot: you can go back to any of them.</text>`);
+const flow=fig('0 0 560 170',`<rect class="s" x="10" y="30" width="150" height="90" rx="10"/>${ico('layers',62,40,36)}<text x="85" y="96" text-anchor="middle" style="font-weight:700">Repository</text><text class="m" x="85" y="112" text-anchor="middle">your files</text><path class="l" d="M165 75H205" marker-end="url(#ah)"/><rect class="s" x="210" y="30" width="140" height="90" rx="10"/>${ico('server',258,40,36)}<text x="280" y="96" text-anchor="middle" style="font-weight:700">GitHub Pages</text><text class="m" x="280" y="112" text-anchor="middle">free hosting</text><path class="l" d="M355 75H395" marker-end="url(#ah)"/><rect class="s" x="400" y="30" width="150" height="90" rx="10"/>${ico('globe',455,40,36)}<text x="475" y="96" text-anchor="middle" style="font-weight:700">Live website</text><text class="m" x="475" y="112" text-anchor="middle">a link to share</text><text class="m" x="280" y="154" text-anchor="middle">HTML, CSS, and JavaScript files → a website anyone can visit</text>`);
+const form=fig('0 0 360 250',`<rect class="b" x="2" y="2" width="356" height="246" rx="10"/><text x="20" y="30" style="font-weight:700;font-size:15px">Create a new repository</text><text class="m" x="20" y="56">Repository name *</text><rect class="b" x="20" y="62" width="200" height="26" rx="5"/><text x="30" y="80" style="font-family:monospace;font-size:12px">my-website</text>${mk(240,75,1)}<text class="m" x="20" y="116">Visibility</text><circle cx="30" cy="136" r="7" class="s"/><circle cx="30" cy="136" r="3.5" class="a"/><text x="46" y="140" style="font-size:12px">Public</text><circle cx="130" cy="136" r="7" class="b"/><text x="146" y="140" style="font-size:12px;fill:var(--mu)">Private</text>${mk(250,136,2)}<rect class="a" x="20" y="176" width="150" height="30" rx="6"/><text x="95" y="196" text-anchor="middle" class="mt" style="font-size:13px">Create repository</text>${mk(190,191,3)}<text class="m" x="20" y="232">Leave the other options at their default settings.</text>`);
+const tree=fig('0 0 360 220',`<rect class="b" x="2" y="2" width="356" height="216" rx="10"/><g style="font-family:monospace;font-size:14px"><text x="20" y="34" style="font-weight:700">my-website/</text><text x="40" y="62">index.html</text><text x="40" y="90">css/</text><text x="64" y="116">style.css</text><text x="40" y="144">images/</text><text x="64" y="170">photo.jpg</text></g><text class="m" x="200" y="62">the main page (required name)</text><text class="m" x="200" y="116">your stylesheet</text><text class="m" x="200" y="170">your pictures</text>${ico('check',320,44,24)}`);
+const up=fig('0 0 360 240',`<rect class="b" x="2" y="2" width="356" height="236" rx="10"/><rect x="20" y="20" width="320" height="110" rx="10" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="7 5"/>${ico('file',60,46,40)}${ico('layers',160,46,40)}${ico('image',260,46,40)}<text x="180" y="116" text-anchor="middle" class="m">Drag your files and folders here</text><text class="m" x="20" y="158">Commit changes</text><rect class="b" x="20" y="164" width="230" height="26" rx="5"/><text x="30" y="182" style="font-size:12px">Initial upload</text><rect class="a" x="20" y="200" width="130" height="28" rx="6"/><text x="85" y="219" text-anchor="middle" class="mt" style="font-size:13px">Commit changes</text>`);
+const cyc=fig('0 0 540 170',[['Edit','your files'],['Commit','upload + describe'],['Wait','1 to 2 minutes'],['Refresh','Ctrl+F5']].map(([t,s],i)=>{const x=20+i*135;return `<rect class="s" x="${x}" y="40" width="110" height="70" rx="10"/><text x="${x+55}" y="72" text-anchor="middle" style="font-weight:700">${t}</text><text class="m" x="${x+55}" y="92" text-anchor="middle">${s}</text>`+(i<3?`<path class="l" d="M${x+112} 75H${x+130}" marker-end="url(#ah)"/>`:'')}).join('')+`<path class="l" d="M475 112V148H75V114" marker-end="url(#ah)" stroke-dasharray="5 4"/><text class="m" x="275" y="164" text-anchor="middle">repeat every time you change something</text>`);
+const cons=fig('0 0 420 220',`<rect class="b" x="2" y="2" width="416" height="216" rx="8"/><path d="M2 30h416" stroke="var(--bd)"/><text class="m" x="14" y="21">Elements</text><text x="80" y="21" style="font-size:12px;font-weight:700">Console</text><text class="m" x="140" y="21">Network</text><path d="M78 27h52" stroke="var(--ac)" stroke-width="2"/><g style="font-family:monospace;font-size:12px"><rect x="8" y="42" width="404" height="24" fill="#b42318" opacity=".14"/><text x="16" y="58" style="fill:#b42318">Failed to load resource: 404 (Not Found)</text><text x="16" y="82" class="m">https://yourname.github.io/my-website/images/Photo.jpg</text><rect x="8" y="102" width="404" height="24" fill="#b42318" opacity=".14"/><text x="16" y="118" style="fill:#b42318">GET .../css/styles.css 404 (Not Found)</text></g><text class="m" x="14" y="160">404 means: the browser asked for a file that is not there.</text><text class="m" x="14" y="180">Compare the path in the message with your repository.</text>`);
+const IMGMD=t=>t;
+const VD={
+dbg:[
+['Picture missing',`my-website/\n  index.html\n  images/\n    photo.jpg`,`<img src="/images/photo.jpg" alt="Me">`,'The picture shows on your computer but not on GitHub Pages. What is wrong?','The path starts with a slash (/images/photo.jpg), which means "from the top of the whole website", not from your project. Use a relative path with no leading slash: images/photo.jpg.'],
+['Case matters',`my-website/\n  index.html\n  images/\n    Photo.jpg`,`<img src="images/photo.jpg" alt="Me">`,'The picture works on your laptop but not online. Why?','The file is Photo.jpg (capital P) but the HTML asks for photo.jpg. Windows and Mac forget the difference, but GitHub Pages is case-sensitive. Make them match exactly: best to use lowercase everywhere.'],
+['No main page',`my-website/\n  home.html\n  css/\n    style.css`,`<link rel="stylesheet" href="css/style.css">`,'You open your link and get a 404 page. What is missing?','GitHub Pages looks for a file named exactly index.html at the top of the repository. Rename home.html to index.html.'],
+['Wrong folder',`my-website/\n  index.html\n  css/\n    style.css`,`<link rel="stylesheet" href="styles/style.css">`,'The page loads, but it has no style. Why?','The HTML says styles/style.css but the folder is called css. The folder name and path in the HTML must match: css/style.css.'],
+['Spaces in names',`my-website/\n  index.html\n  About Me.html`,`<a href="about-me.html">About me</a>`,'The About link gives a 404. What is wrong?','The file is named "About Me.html" with capital letters and a space, but the link says about-me.html. Rename the file to about-me.html: lowercase, with hyphens instead of spaces.']],
+md:[
+['Headings',`# My Project\n## About\n### Features`,'One # makes the biggest heading, two ## a smaller one, three ### smaller still. Always put a space after the #.','<h1 style="margin:0 0 8px">My Project</h1><h2 style="margin:0 0 8px">About</h2><h3 style="margin:0">Features</h3>'],
+['Lists',`- HTML\n- CSS\n- Bootstrap\n\n1. Open the site\n2. Click a card`,'A dash starts a bullet list. A number and a dot start a numbered list. Leave an empty line between the two lists.','<ul><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul><ol><li>Open the site</li><li>Click a card</li></ol>'],
+['Bold &amp; links',`This is **bold** and this is *italic*.\n\nVisit [my website](https://yourname.github.io/portfolio).`,'Two stars make bold, one star makes italic. A link is [the text you click](the address).','<p>This is <b>bold</b> and this is <i>italic</i>.</p><p>Visit <a href="#">my website</a>.</p>'],
+['A full README',`# Cooking Blog\n\nA homepage for my cooking blog, built with Bootstrap.\n\n## Live site\n\n[Visit my website](https://yourname.github.io/cooking-blog/)\n\n## Technologies used\n\n- HTML\n- CSS\n- Bootstrap\n\n## Future improvements\n\n- Add more recipes\n- Add my own pictures`,'This is the kind of README you will write: a title, a short description, the live link, the technologies, and what you want to improve.','<h1 style="margin:0 0 8px">Cooking Blog</h1><p>A homepage for my cooking blog, built with Bootstrap.</p><h2 style="margin:12px 0 6px">Live site</h2><p><a href="#">Visit my website</a></p><h2 style="margin:12px 0 6px">Technologies used</h2><ul><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul><h2 style="margin:12px 0 6px">Future improvements</h2><ul><li>Add more recipes</li><li>Add my own pictures</li></ul>']]};
+s(row(`<div class="tag">Day 8 · Session 8</div><h1>GitHub<br>Pages</h1><h3>Your First Webpage Publisher</h3><p>Put your website on the internet, for free, with a link anyone can open · Fridays &amp; Sundays, 12:00–2:00</p>`,gitfig),
+'Welcome back. Today the websites leave your laptop: students publish their Bootstrap project at a real web address. Note: GitHub sometimes changes how its screens look, so labels may be a little different from the slides. Part A is slides 2 to 13 (what GitHub is, the 5 steps). Part B is slides 14 to 24 (practice, debugging, README).');
+
+s(T('Session objectives','By the end of this session, you will…')+cards([['Understand GitHub &amp; GitHub Pages','What they are, and why developers use them.','globe'],['Upload &amp; host your website','Publish your HTML, CSS, and image files.','rocket'],['Update &amp; re-publish','Make changes and see them live.','pen'],['Debug common issues','Fix problems that can appear when publishing.','search'],['Add documentation','Write a professional README.md.','file']]),
+'3 min. Ask who has ever shared a website link with someone. By the end of today they can do it with their own project.');
+
+s(T('What is GitHub?','Like Google Drive, but designed for code')+row(hist,stack([['server','A cloud platform','Stores your code online, in places called repositories.'],['layers','Version control with Git','Keeps every change you make, so nothing is lost.'],['users','Millions of developers','Used worldwide to share code and work together.']]))+act('New words:','a repository (repo) is a project folder on GitHub. A commit is a saved snapshot of your files with a short message. Git is the tool that tracks changes, and GitHub is the website that hosts it.'),
+'About 8 min. Draw the difference: Git = the tool on your computer, GitHub = the website. Today we only use the GitHub website, with no commands. Ask who knows what a repository might be: it is just a project folder online.');
+
+s(T('Why do developers use GitHub?','Three big reasons')+cards([['Track history','See every change made to your code, when it was made, and by whom. Perfect for understanding how your project evolved.','search'],['Collaborate','Work with others using branches and pull requests, without overwriting each other’s work.','users'],['Showcase','Build a portfolio that demonstrates your skills to potential employers or clients.','briefcase']])+`<p>Your GitHub profile becomes part of your portfolio, just like the projects you build in this course.</p>`,
+'About 4 min. Tie to Session 1 (careers): employers and clients look at GitHub profiles. Their live website link is something they can put on a CV.');
+
+s(T('What is GitHub Pages?','Free hosting for websites')+row(flow,stack([['globe','Free hosting','For static websites: HTML, CSS, and JavaScript.'],['zap','Updates automatically','Change your code, and the live site updates.'],['users','A link to share','With friends, family, and potential employers.']]))+act('Static website:','the pages do not change by themselves, and there is no database. That is exactly what you have built so far.'),
+'About 5 min. New word: hosting. A host is a computer on the internet that serves your files to visitors. GitHub Pages does that for free.');
+
+s(T('What your link will look like','Examples of GitHub Pages in action')+cards([['Student portfolio','studentportfolio.github.io shows projects, skills, and contact information in a professional format.','users'],['Club website','codingclub.github.io provides meeting times, resources, and upcoming events.','layout'],['Your project','yourname.github.io/yourproject can show your web development skills to the world.','rocket']])+`<p>The pattern is always: <b style="color:var(--tx)">username</b>.github.io/<b style="color:var(--tx)">repository-name</b></p>`,
+'About 3 min. Point at the pattern. The next slide lets them type their own.');
+
+s(T('Build your own link','Type a username and a repository name')+`<div class="c"><div class="tag">Try it</div><div style="display:flex;gap:18px;flex-wrap:wrap;margin:10px 0"><label style="color:var(--mu)">GitHub username<br><input id="ub1" value="yourname" style="padding:8px;font-size:17px;border:2px solid var(--bd);border-radius:8px;width:220px;background:var(--card);color:var(--tx)"></label><label style="color:var(--mu)">Repository name<br><input id="ub2" value="my-website" style="padding:8px;font-size:17px;border:2px solid var(--bd);border-radius:8px;width:220px;background:var(--card);color:var(--tx)"></label></div><p>Your website will be at:</p><h3 id="ubo" style="font-family:monospace;color:var(--ac);word-break:break-all"></h3><p id="ubn"></p></div>`+cards([['Your username is public','It is part of your link, so choose a name you are happy to show.','users'],['Repository names','Use lowercase letters and hyphens. No spaces or special characters.','file']]),
+'About 5 min. Let students type their (real or imaginary) username. Try a repository named username.github.io to show the special case: it becomes the main address of the user.');
+
+s(T('Step 1: Create a GitHub account','Do this once')+row(steps([['Visit github.com','Open it in your browser.'],['Sign up with your email','Click Sign up and follow the screens.'],['Choose a username','Pick one that reflects your professional identity.'],['Create a strong password','Do not reuse a password from another site.'],['Verify your email','Click the link GitHub sends you.']]),`<div class="c cur">${ib('lock')}<h3>Pro tip</h3><p>Your username is visible in your GitHub Pages URL, so choose wisely! Already have an account? Just sign in and go to the next step.</p></div>`),
+'About 6 min. Walk around while students sign up. The most common problem is not receiving the verification email: check the spam folder, or use a different email.');
+
+s(T('Step 2: Create a new repository','A repository is a folder for one project')+row(form,steps([['Click the + icon','In the top-right corner, then New repository.'],['Name your repository','A clear name like portfolio or my-website. No spaces or special characters.'],['Set it to Public','GitHub Pages is free only for public repositories.'],['Create repository','Leave other options at their default and click the green button.']])),
+'About 6 min. Figure markers 1, 2, 3 match the first three steps. Remind them: Public means anyone can see the code, so no passwords or private photos.');
+
+s(T('Step 3: Organize your project files','Structure your files properly')+row(tree,stack([['file','index.html','Your main page. This exact filename is required.'],['layers','css/ and images/','Folders for your stylesheets and your pictures (and js/ if you have JavaScript).'],['check','Lowercase, no spaces','Use hyphens: about-me.html, not About Me.html.']]))+act('Remember:','the paths in your HTML must match this structure: for example images/photo.jpg and css/style.css.'),
+'About 6 min. Have students open their Session 6 project and check: is there an index.html? Are the names lowercase? Rename now, before uploading: renaming after is harder.');
+
+s(T('Step 4: Upload files to GitHub','Drag, drop, commit')+row(up,steps([['Open your repository','Go to the repository you just created.'],['Add file → Upload files','Find the Add file dropdown.'],['Drag and drop','Drag your HTML file, and your images and css folders, into the upload area.'],['Commit changes','Write a short message like Initial upload and click Commit changes.']])),
+'About 8 min. Tip: if folders do not upload by dragging, try Chrome or Edge, or upload the files inside the folder and create the folder name by typing css/style.css in a new file. A commit message says what you changed: describe it clearly.');
+
+s(T('Step 5: Enable GitHub Pages','Turn on the hosting')+row(steps([['Open Settings','The Settings tab of your repository.'],['Open Pages','In the left sidebar, find Pages.'],['Choose the source','Under Build and deployment, select Deploy from a branch.'],['Branch: main, folder: / (root)','Then click Save.'],['Wait','The site can take a few minutes to build.'],['Open your link','It will be at username.github.io/repo-name']]),`<div class="c cur">${ib('rocket')}<h3>Where is the link?</h3><p>After saving, GitHub shows a message with your site’s address. Not there yet? Wait a few minutes and refresh the Pages screen.</p></div>`),
+'About 6 min. Screens change, so the wording may be slightly different: look for Pages in Settings. For the first publish, wait up to 5 or 10 minutes. Remind them the link needs index.html in the root.');
+
+s(T('Live demo','Follow along on the projector')+cards([['Create a repository','From scratch, with a clear name.','layers'],['Upload a pre-built website','HTML, CSS, and images.','rocket'],['Enable GitHub Pages','And open the live link.','globe'],['Make a quick change','Edit, commit, and watch it update.','pen']])+act('Questions to ask the class:','What would happen if the repository were Private? What if there were no index.html?'),
+'About 10 min. Do the five steps live, slowly, and pause after each. Use a small website with one image and one CSS file in a folder. Make the change to a heading at the end to show the update cycle.');
+
+s(T('Activity: publish your project','Four tasks')+cards([['Task 1: Create your repository','Make a new repository with a clear name like bootstrap-project.','layers'],['Task 2: Upload your files','Upload your Bootstrap project files, keeping the folder structure.','rocket'],['Task 3: Enable GitHub Pages','Go to Settings, then Pages, and publish from the main branch.','globe'],['Task 4: Test your site','Visit your live URL and share it with a classmate to check it works.','check']])+lv('follow the five steps one at a time.','also add a README.md (next slides).'),
+'About 20 min. Students use their Session 6 homepage. Walk around: check for index.html in the root and lowercase names. Ask finished students to help neighbors.');
+
+s(T('Challenge: update &amp; re-publish','Make a change and see it live')+row(cyc,steps([['Make the changes','Edit a heading to make it more descriptive, add a new image, and include a new Bootstrap element (card, button, etc.).'],['Upload and commit','Upload the changed files and write a descriptive commit message.'],['Wait 1 to 2 minutes','GitHub Pages rebuilds your site every time you commit to the main branch.'],['Refresh','Use Ctrl+F5 (Cmd+Shift+R on Mac) to see the new version.']])),
+'About 10 min. Stress the hard refresh: the browser keeps an old copy. A good commit message describes the change: Update heading, not Changed stuff.');
+
+s(T('Debug challenge: broken upload','Click a tab, then find the problem')+vd('dbg',['Picture missing','Case matters','No main page','Wrong folder','Spaces in names']),
+'About 12 min. Do each tab as a quick vote. The case-sensitivity bug is the most common: it works on Windows and Mac, and breaks online. The leading-slash bug is also a classic.');
+
+s(T('Reading the errors with DevTools','Press F12 and look at the Console')+row(cons,steps([['Open DevTools','Press F12, or right-click and choose Inspect.'],['Open the Console tab','Red messages tell you what failed to load.'],['Read the 404 line','It shows the exact address the browser could not find.'],['Compare with your repository','Spot the difference: a capital letter, a wrong folder, or a missing file.']])),
+'About 6 min. Open a broken page live and show the red 404 line. The Network tab also shows red files. This skill solves most publishing problems by itself.');
+
+s(T('It is not working? A checklist','Check these first')+cards([['Is the repository Public?','Free GitHub Pages needs a public repository.','lock'],['Is Pages turned on?','Settings, Pages, branch main, folder / (root).','globe'],['Is there an index.html?','At the top of the repository, with exactly that name.','file'],['Did you wait and refresh?','Wait a few minutes, then use Ctrl+F5.','zap'],['Do the paths and names match?','Check lowercase letters, folders, and spelling.','search']]),
+'About 3 min. Use this when students say "it does not work". It is almost always one of these five.');
+
+s(T('Add a README.md file','The first thing people see in your repository')+row(`<div class="c"><h3>What to include</h3><ul><li>Project title and brief description</li><li>Technologies used (HTML, CSS, Bootstrap…)</li><li>Features or pages included</li><li>Future improvements planned</li><li>Link to your live GitHub Pages site</li></ul></div>`,`<div class="c cur">${ib('file')}<h3>README.md</h3><p>A special file written in Markdown, a simple way to format text. GitHub shows it as a nice page on your repository.</p></div>`)+act('How:','Add file → Create new file → name it README.md → type the text → Commit changes.'),
+'About 5 min. Show a well-known project’s README on GitHub as an example of the first page visitors see.');
+
+s(T('Markdown: type it, see it','Click a tab to see the Markdown and how it looks')+vwS('md',['Headings','Lists','Bold &amp; links','A full README']),
+'About 8 min. Markdown is just a few symbols. Students already know headings and lists from HTML, and this is the shortcut version. The starter file day8-readme has a template to type.');
+
+s(T('Bonus tips: GitHub Pages pro','Tools that make life easier')+cards([['GitHub Desktop','A free app to manage your repositories without the command line. Great for beginners: desktop.github.com','laptop'],['VS Code integration','VS Code has built-in GitHub features to publish directly from your editor.','code'],['Custom domains','Own a domain like yourname.com? You can connect it to your site instead of the github.io address.','globe']]),
+'About 3 min. Optional. Just mention it so students know the next steps exist.');
+
+s(T('Showcase &amp; feedback','Share your live website')+row(`<div class="c">${ib('globe')}<h3>Share your work</h3><ul><li>Share your GitHub Pages URL in the chat</li><li>Walk through your site (1 minute)</li><li>Highlight one feature you are proud of</li><li>Mention one challenge you overcame</li></ul></div>`,`<div class="c cur">${ib('users')}<h3>Feedback guidelines</h3><ul><li>Start with something positive you noticed</li><li>Offer one constructive suggestion</li><li>Be specific and respectful</li></ul></div>`),
+'About 12 min. Put a few links on the projector. Check each one opens on a phone too: a good way to test the responsive Bootstrap layout.');
+
+s(T('Wrap-up &amp; what’s next','You published a live website!')+cards([['Achievement','You published a live website that anyone in the world can visit.','rocket'],['Skills gained','GitHub basics, web publishing, file management, and troubleshooting.','check'],['Preparation','Come with project ideas, and be ready to collaborate with your peers.','pen'],['Next: Session 9','Final Project Build Day: bringing all your skills together.','users']]),
+'2 min. Celebrate! Ask students to save their live link in a notes app: it goes in their portfolio. Next session they start the final project and will publish it the same way.');
+
+const D=document.getElementById('deck');let i=0;
+S.forEach(x=>{const e=document.createElement('section');e.className='sl';e.innerHTML=x.b;D.appendChild(e)});
+const el=[...D.children];
+function go(n){i=Math.max(0,Math.min(S.length-1,n));el.forEach((e,k)=>e.classList.toggle('on',k===i));
+document.getElementById('pf').style.width=((i+1)/S.length*100)+'%';document.getElementById('ct').textContent=(i+1)+' / '+S.length;
+document.getElementById('ntx').textContent=S[i].n||'No notes for this slide.'}
+const nx=()=>go(i+1),pv=()=>go(i-1);
+document.getElementById('nx').onclick=nx;document.getElementById('pv').onclick=pv;
+const tn=()=>document.getElementById('nt').classList.toggle('on');
+const tf=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.getElementById('nb').onclick=tn;document.getElementById('fs').onclick=tf;
+document.querySelectorAll('.q').forEach(q=>q.onclick=()=>q.classList.toggle('open'));
+addEventListener('keydown',e=>{const k=e.key;
+if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();nx()}
+else if(k==='ArrowLeft'||k==='PageUp')pv();
+else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+else if(k==='n'||k==='N')tn();else if(k==='f'||k==='F')tf()});
+const BASE='<style>body{font-family:Arial,sans-serif;padding:10px;font-size:15px;color:#1c2230}</style>';
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.querySelectorAll('.vw').forEach(v=>{const it=VD[v.dataset.id],cmp=v.classList.contains('cmp'),pres=v.querySelectorAll('pre'),ifs=v.querySelectorAll('iframe'),why=v.querySelector('.why'),ans=v.querySelector('.ans'),btns=v.querySelectorAll('.tb button');
+function tab(k){const x=it[k];if(cmp){pres[0].innerHTML=esc(x[1]);pres[1].innerHTML=esc(x[2]);ifs[0].srcdoc=BASE+x[1];ifs[1].srcdoc=BASE+x[2];why.textContent=x[3];ans.textContent=x[4];ans.style.display='none'}else{pres[0].innerHTML=esc(x[1]);ifs[0].srcdoc=BASE+(x[3]||x[1]);why.textContent='Why use it: '+x[2]}btns.forEach((b,j)=>b.classList.toggle('on',j===k))}
+btns.forEach((b,k)=>b.onclick=()=>tab(k));const r=v.querySelector('.rev');if(r)r.onclick=()=>{ans.style.display=ans.style.display==='none'?'block':'none'};tab(0)});
+document.querySelectorAll('.vt').forEach(v=>{const it=VD[v.dataset.id],pres=v.querySelectorAll('pre'),f=v.querySelector('iframe'),why=v.querySelector('.why'),btns=v.querySelectorAll('.tb button');
+function tab(k){const x=it[k];pres[0].innerHTML=esc(x[1]);pres[1].innerHTML=esc('<!-- index.html -->\n<head>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n'+x[2].split('\n').map(l=>'  '+l).join('\n')+'\n</body>');f.srcdoc=BASE+'<style>'+x[1]+'</style>'+x[2];why.textContent=x[3];btns.forEach((b,j)=>b.classList.toggle('on',j===k))}
+btns.forEach((b,k)=>b.onclick=()=>tab(k));tab(0)});
+const esc3=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.querySelectorAll('.vd').forEach(function(v){var it=VD[v.dataset.id],pres=v.querySelectorAll('pre'),why=v.querySelector('.why'),ans=v.querySelector('.ans'),btns=v.querySelectorAll('.tb button');
+function tab(k){var x=it[k];pres[0].innerHTML=esc3(x[1]);pres[1].innerHTML=esc3(x[2]);why.textContent=x[3];ans.textContent=x[4];ans.style.display='none';btns.forEach(function(b,j){b.classList.toggle('on',j===k)})}
+btns.forEach(function(b,k){b.onclick=function(){tab(k)}});var r=v.querySelector('.rev');if(r)r.onclick=function(){ans.style.display=ans.style.display==='none'?'block':'none'};tab(0)});
+(function(){var a=document.getElementById('ub1'),b=document.getElementById('ub2'),o=document.getElementById('ubo'),n=document.getElementById('ubn');if(!a)return;
+function u(){var user=(a.value.trim()||'yourname').toLowerCase().replace(/[^a-z0-9-]/g,''),repo=(b.value.trim()||'my-website');var note='';
+ var clean=repo.toLowerCase().replace(/\s+/g,'-');
+ if(clean===user+'.github.io'){o.textContent='https://'+user+'.github.io/';note='Special repository name: this becomes your main website address, with nothing after the slash.'}
+ else{o.textContent='https://'+user+'.github.io/'+clean+'/';note=repo!==clean?'Spaces and capital letters are turned into hyphens and lowercase in the link. Better to name the repository like that from the start.':'Nice and clean. This is the link you will share.'}
+ n.textContent=note}
+a.oninput=b.oninput=u;u()})();
+go(0);
+</script>
+</body>
+</html>
